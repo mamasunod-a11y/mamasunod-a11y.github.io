@@ -46,15 +46,15 @@ document.addEventListener('contextmenu',e=>{if(!(e.target instanceof Element&&e.
 document.body.classList.add('carrot-static-enter');setTimeout(()=>document.body.classList.remove('carrot-static-enter'),550);
 
 function toggleStaticMenu(open,focus=false){
- const header=document.querySelector('.header'),btn=header?.querySelector('[data-static-dock-menu]');if(!header||!btn)return;
- header.classList.toggle('mobile-menu-open',open);btn.setAttribute('aria-expanded',String(open));
- if(open&&focus)requestAnimationFrame(()=>header.querySelector('.static-mobile-chrome a')?.focus());
+ const header=document.querySelector('.site-header'),buttons=header?.querySelectorAll('[data-static-dock-menu]'),btn=[...buttons??[]].find(b=>b.getClientRects().length>0);if(!header||!btn)return;
+ header.classList.toggle('mobile-menu-open',open);buttons.forEach(b=>b.setAttribute('aria-expanded',String(open)));
+ if(open&&focus)requestAnimationFrame(()=>header.querySelector('.nav-panel a')?.focus());
  else if(!open&&focus)btn.focus();
 }
 document.addEventListener('click',e=>{
  const target=e.target instanceof Element?e.target:null;
  const button=target?.closest('[data-static-dock-menu]');
  if(button){toggleStaticMenu(button.getAttribute('aria-expanded')!=='true',e.detail===0);return}
- if(!target?.closest('.header')||target?.closest('.header a[href]'))toggleStaticMenu(false);
+ if(!target?.closest('.site-header')||target?.closest('.site-header a[href]'))toggleStaticMenu(false);
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.querySelector('[data-static-dock-menu][aria-expanded=true]')){e.preventDefault();toggleStaticMenu(false,true)}});
