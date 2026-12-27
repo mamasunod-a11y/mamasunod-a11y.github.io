@@ -1,0 +1,23 @@
+/* Wide, balanced reading layout; the site header remains unchanged. */
+.shell.wiki-doc-shell{max-width:1600px;padding-inline:clamp(18px,3vw,48px)}
+@media(min-width:1001px){
+ .shell.wiki-doc-shell{grid-template-columns:clamp(250px,20vw,300px) minmax(0,1fr) minmax(156px,205px);gap:clamp(20px,2.5vw,40px)}
+}
+.wiki-doc-body{line-height:1.85}
+.wiki-doc-body p,.wiki-doc-body li{max-width:none}
+.wiki-doc-body p{margin-bottom:1.25rem}
+.wiki-doc-body h1:not(:first-child),.wiki-doc-body h2{margin-top:2.55rem;margin-bottom:1rem}
+.wiki-rules-overview{border-radius:16px;background:#111;padding:clamp(1rem,2vw,1.5rem);margin-bottom:2rem}
+.wiki-rules-overview h1{font-size:clamp(1.55rem,2.3vw,2.1rem);line-height:1.25;margin-bottom:.7rem}
+.wiki-rules-overview .wiki-rules-description{margin-bottom:1.1rem;line-height:1.7}
+.wiki-rule-links{gap:.5rem .55rem}
+.wiki-rule-links a{padding:.48rem .72rem;min-height:34px;line-height:1.5;min-width:0}
+.wiki-rule-links a span:last-child{overflow-wrap:anywhere}
+.wiki-rule-number{font-variant-numeric:tabular-nums;color:#ff9a4a}
+@media(max-width:720px){
+ .shell.wiki-doc-shell{padding-inline:16px}
+ .wiki-rules-overview{padding:1rem;margin-bottom:1.5rem}
+ .wiki-rules-overview h1{font-size:1.5rem}
+ .wiki-rule-links a{min-height:40px}
+ .wiki-doc-body{line-height:1.75}
+}

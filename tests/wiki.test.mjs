@@ -174,7 +174,7 @@ test('GitHub-flavored Markdown renders responsive tables, task lists, footnotes 
 test('rules have their own bilingual overview and generated section links without date or color switch',async(t)=>{
  const root=await temp(t),out=path.join(root,'out');await buildWiki({outDir:out});
  const rules=await readFile(path.join(out,'wiki','rules','index.html'),'utf8');
- assert.match(rules,/class="wiki-rules-overview"/);assert.match(rules,/data-wiki-rule-links/);assert.match(rules,/wiki-navigation-v3\.mjs/);
+ assert.match(rules,/class="wiki-rules-overview"/);assert.match(rules,/data-wiki-rule-links/);assert.match(rules,/wiki-navigation-v4\.mjs/);
  assert.doesNotMatch(rules,/class="updated"|<time datetime=/);
  const intro=await readFile(path.join(out,'wiki','index.html'),'utf8');assert.doesNotMatch(intro,/class="wiki-rules-overview"/);
  const tools=await readFile(path.join(out,'wiki','assets','wiki-tools-v2.mjs'),'utf8');assert.match(tools,/data-wiki-rule-links/);
