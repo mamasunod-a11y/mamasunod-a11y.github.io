@@ -1,0 +1,18 @@
+/* Indeterminate loading line; appears only while navigation or page rendering is underway. */
+#page-progress{position:fixed;inset:0 0 auto;height:3px;z-index:2147483000;pointer-events:none;overflow:hidden;visibility:hidden;opacity:0}
+#page-progress span{display:block;width:100%;height:100%;background:#ff8b2d;box-shadow:0 0 12px #ff8b2d99;transform:scaleX(.08);transform-origin:left center}
+#page-progress[data-state=loading]{visibility:visible;opacity:1;animation:carrot-progress-watchdog 45s step-end forwards}
+#page-progress[data-state=loading] span{animation:carrot-progress-trickle 6s cubic-bezier(.18,.65,.22,1) forwards}
+#page-progress[data-state=done]{visibility:visible;opacity:0;transition:opacity .18s ease .1s}
+#page-progress[data-state=done] span{transform:scaleX(1);transition:transform .15s ease-out}
+@keyframes carrot-progress-trickle{0%{transform:scaleX(.08)}30%{transform:scaleX(.55)}100%{transform:scaleX(.87)}}
+@keyframes carrot-progress-watchdog{to{opacity:0}}
+@media(prefers-reduced-motion:reduce){#page-progress[data-state=loading]{animation:none}#page-progress[data-state=loading] span{animation:none;transform:scaleX(.55)}#page-progress[data-state=done],#page-progress[data-state=done] span{transition:none}}
+
+/* Completion is visible at 100% before any opacity fade starts. */
+#page-progress[data-state=finishing],#page-progress[data-state=full]{visibility:visible;opacity:1;animation:none;transition:none}
+#page-progress[data-state=finishing] span{animation:none;transition:transform .2s ease-out}
+#page-progress[data-state=full] span{animation:none;transform:scaleX(1);transition:none}
+#page-progress[data-state=done]{visibility:visible;opacity:0;transition:opacity .18s ease}
+#page-progress[data-state=done] span{transform:scaleX(1);transition:none}
+@media(prefers-reduced-motion:reduce){#page-progress[data-state=finishing] span,#page-progress[data-state=done]{transition:none}}

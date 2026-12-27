@@ -1,0 +1,5 @@
+dist/
+.history/
+.env
+.env.*
+!*example

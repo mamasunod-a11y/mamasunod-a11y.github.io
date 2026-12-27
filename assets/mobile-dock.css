@@ -1,0 +1,45 @@
+/* Phone navigation: app-style bottom dock, with the full header in a menu sheet. */
+.mobile-dock{display:none}
+@media(max-width:720px){
+ :root{--mobile-dock-height:65px;--mobile-safe-bottom:env(safe-area-inset-bottom,0px)}
+ body{padding-bottom:calc(var(--mobile-dock-height) + var(--mobile-safe-bottom))}
+ .site-header,body[data-current-lang] .header{
+  position:fixed;z-index:70;inset:auto 0 0;display:block;
+  padding:0;margin:0;width:100%;max-width:none;height:auto;border:0;border-radius:0;
+  background:transparent;animation:none!important
+ }
+ .site-header .nav-bar{display:none}
+ .site-header.mobile-menu-open .nav-bar{
+  display:flex;flex-direction:column;align-items:stretch;gap:.3rem;position:absolute;
+  bottom:calc(var(--mobile-dock-height) + var(--mobile-safe-bottom) + .55rem);
+  left:.65rem;right:.65rem;margin:0;max-height:calc(100dvh - var(--mobile-dock-height) - var(--mobile-safe-bottom) - 2rem);
+  overflow:auto;overscroll-behavior:contain;background:#141414f5;border:1px solid #363636;border-radius:17px;
+  padding:.9rem .8rem;box-shadow:0 12px 60px #000b;backdrop-filter:blur(18px)
+ }
+ .site-header .nav-bar>.nav-toggle{display:none}
+ .site-header.mobile-menu-open .nav-bar>.brand{display:inline-flex;align-self:flex-start;margin:0 .35rem .4rem}
+ .site-header.mobile-menu-open .nav-panel{display:flex;flex-direction:column;flex:none;gap:.7rem;margin:0;padding:0}
+ .site-header.mobile-menu-open .nav-panel>nav{width:100%;flex:none}
+ .site-header.mobile-menu-open .nav-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3rem}
+ .site-header.mobile-menu-open .nav-links a{min-height:44px;padding:.65rem .55rem;border-radius:8px;font-size:.69rem;white-space:normal;overflow-wrap:anywhere}
+ .site-header.mobile-menu-open .nav-actions{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.5rem}
+ .mobile-dock{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;width:100%;min-height:var(--mobile-dock-height);padding:0 0 var(--mobile-safe-bottom);background:#101010f5;border-top:1px solid #353535;box-shadow:0 -5px 25px #0005;backdrop-filter:blur(15px)}
+ .mobile-dock .mobile-dock-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.33rem;min-width:0;min-height:64px;padding:.35rem .08rem .45rem;color:#bdbdbd;text-decoration:none;border:0;background:none;font-size:.56rem;line-height:1.25;cursor:pointer;touch-action:manipulation;font-weight:500}
+ .mobile-dock .mobile-dock-tab .ui-icon{font-size:1.28rem}
+ .mobile-dock .mobile-dock-tab[aria-current="page"],.mobile-dock .mobile-more[aria-expanded="true"]{color:#ff8b2d}
+ .mobile-dock .mobile-dock-tab:focus-visible{outline-offset:-3px}
+ .mobile-dock .mobile-more[aria-expanded=true] .ui-menu-burger:before{content:"\e5e8"}
+ #toast{bottom:calc(var(--mobile-dock-height) + var(--mobile-safe-bottom) + .75rem);right:.75rem;max-width:calc(100% - 1.5rem)}
+ .wiki-doc-body h2,.wiki-doc-body h3,.wiki-doc-body h4,.wiki-doc-main h1{scroll-margin-top:20px}
+ body[data-current-lang] .header>.logo{display:none}
+ body[data-current-lang] .header .static-mobile-chrome{display:none}
+ body[data-current-lang] .header.mobile-menu-open .static-mobile-chrome{display:grid;gap:.8rem;position:absolute;bottom:calc(var(--mobile-dock-height) + var(--mobile-safe-bottom) + .55rem);left:.65rem;right:.65rem;padding:.85rem;background:#151515f5;border:1px solid #333;border-radius:17px;max-height:calc(100dvh - var(--mobile-dock-height) - 2rem);overflow:auto;box-shadow:0 12px 60px #000b}
+ body[data-current-lang] .static-mobile-chrome nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem;width:100%;order:0}
+ body[data-current-lang] .static-mobile-chrome nav a{min-height:44px;padding:.55rem .4rem;display:flex;align-items:center;font-size:.68rem}
+ body[data-current-lang] .static-mobile-chrome .langs{justify-content:flex-start}
+}
+@media(min-width:721px){body[data-current-lang] .static-mobile-chrome{display:contents}.static-mobile-extra{display:none!important}}
+@media(min-width:1041px){body[data-current-lang] .static-mobile-chrome>nav{grid-column:2;justify-self:center;width:auto;gap:1rem}body[data-current-lang] .static-mobile-chrome>.langs{grid-column:3;justify-self:end}}
+@media(prefers-reduced-motion:reduce){.mobile-dock,.site-header .nav-bar,.static-mobile-chrome{animation:none!important;transition:none!important}}
+
+@media(max-width:720px){.mobile-dock{gap:0!important}}

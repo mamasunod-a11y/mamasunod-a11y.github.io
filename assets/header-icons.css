@@ -1,0 +1,45 @@
+/* Flaticon UIcons Bold Rounded 4.0.0: selected glyphs; attribution in footer. */
+@font-face{font-family:"uicons-bold-rounded";src:url("/wiki/assets/uicons-bold-rounded.woff2") format("woff2");font-display:block}
+body .ui-icon{display:inline-flex;align-items:center;justify-content:center;flex:none;width:1em;height:1em;font-size:1rem;line-height:1;color:inherit}
+body .ui-icon:before{font-family:"uicons-bold-rounded"!important;font-style:normal;font-weight:normal;font-size:1em;line-height:1;display:block}
+.ui-door-open:before{content:"\e6fe"}
+.ui-shopping-bag:before{content:"\f193"}
+.ui-map-marker:before{content:"\ec9e"}
+.ui-book-open-cover:before{content:"\e254"}
+.ui-chart-histogram:before{content:"\e40d"}
+.ui-ticket:before{content:"\f3e2"}
+.ui-globe:before{content:"\e974"}
+.ui-sign-in-alt:before{content:"\f1b1"}
+.ui-user:before{content:"\f4f9"}
+.ui-menu-burger:before{content:"\eceb"}
+.ui-cross:before{content:"\e5e8"}
+.ui-home:before{content:"\ea8b"}
+.nav-toggle[aria-expanded="true"] .ui-menu-burger:before{content:"\e5e8"}
+.site-header .nav-links a{display:flex;align-items:center;gap:.42rem}
+.site-header .nav-actions .language,.site-header .nav-actions .btn{display:flex;align-items:center;justify-content:center;gap:.4rem}
+.site-header .nav-toggle .ui-icon{font-size:1.25rem}
+.site-footer .icon-credit a{color:#bbb}
+@media(min-width:1041px){
+ .site-header .nav-bar{display:grid;grid-template-columns:minmax(0,1fr) max-content minmax(0,1fr);align-items:center;gap:.5rem}
+ .site-header .brand{grid-column:1;justify-self:start}
+ .site-header .nav-panel{display:contents}
+ .site-header .nav-panel>nav{grid-column:2;justify-self:center;width:max-content}
+ .site-header .nav-links{display:flex;width:auto;gap:.12rem;justify-content:center}
+ .site-header .nav-links>li{flex:0 0 auto;min-width:0}
+ .site-header .nav-links a{width:auto;min-height:40px;padding:.55rem .64rem;justify-content:center}
+ .site-header .nav-actions{grid-column:3;justify-self:end}
+ .site-header .nav-actions .btn{white-space:nowrap;padding-inline:.7rem}
+ body[data-current-lang] .header{display:grid;grid-template-columns:minmax(0,1fr) max-content minmax(0,1fr);gap:.6rem;align-items:center}
+ body[data-current-lang] .header>.logo{justify-self:start}
+ body[data-current-lang] .header>nav{width:auto;justify-self:center;gap:1rem}
+ body[data-current-lang] .header>nav>a{flex:none;display:flex;gap:.45rem;align-items:center;justify-content:center}
+ body[data-current-lang] .header>.langs{justify-self:end}
+}
+@media(min-width:1041px) and (max-width:1180px){
+ .site-header .nav-links a{font-size:.62rem;padding:.5rem .4rem;gap:.32rem}
+ .site-header .nav-links .ui-icon{font-size:.85rem}
+ .site-header .nav-actions .btn,.site-header .nav-actions .language{font-size:.62rem;gap:.3rem;padding-inline:.5rem}
+ .site-header .nav-actions .ui-icon{font-size:.85rem}
+}
+@media(max-width:1040px){.site-header .nav-links a{justify-content:flex-start;gap:.7rem}}
+body[data-current-lang] .header nav a,body[data-current-lang] .langs button{display:inline-flex;align-items:center;gap:.4rem}

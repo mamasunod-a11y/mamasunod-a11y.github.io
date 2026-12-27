@@ -1,0 +1,72 @@
+/* Carrot: consistent Unbounded typography and lightweight page transitions. */
+:root{--font-main:'Unbounded',system-ui,-apple-system,'Segoe UI',sans-serif;--font-body:var(--font-main);--font-logo:'DynaPuff',var(--font-main);--font-mono:'IBM Plex Mono',ui-monospace,Consolas,monospace}
+body,body *{font-family:var(--font-main)!important}
+body :is(.brand,.brand *, .footer-wordmark,.footer-wordmark *, .sample-logo,.logo,.logo *){font-family:var(--font-logo)!important}
+body .logo .logowiki{font-family:var(--font-main)!important}
+body :is(pre,pre *, .ascii-map,.ascii-map *){font-family:var(--font-mono)!important}
+.site-header .nav-links a{font-size:.69rem;line-height:1.35;padding:.65rem .58rem;font-weight:500}
+.site-header .nav-actions .btn,.site-header .language{font-size:.69rem}
+body[data-current-lang] .header nav a{font-size:.76rem}
+.wiki-doc-body{font-size:.91rem;line-height:1.8}
+.wiki-doc-body h2{font-size:1.27rem}
+.wiki-doc-body h3{font-size:1.04rem}
+.wiki-doc-nav a,.wiki-toc-content nav a{font-size:.75rem}
+.wiki-doc-nav .wiki-nav-group p,.wiki-toc-title{font-size:.60rem}
+.wiki-nav-search{font-size:.73rem}
+.carrot-page-loading{opacity:.46;transition:opacity .16s ease}
+.carrot-article-enter{animation:carrot-fade-in .26s ease-out backwards}
+.carrot-page-enter{animation:carrot-fade-in .24s ease-out backwards}
+.carrot-page-enter>section,.carrot-page-enter>.dash-panel{animation:carrot-part-in .32s cubic-bezier(.2,.7,.2,1) backwards}
+.carrot-page-enter>section:nth-child(2){animation-delay:.04s}
+.carrot-page-enter>section:nth-child(3){animation-delay:.08s}
+.carrot-page-enter>section:nth-child(4){animation-delay:.12s}
+.carrot-initial-enter>.site-header{animation:carrot-part-in .28s ease-out backwards}
+.carrot-initial-enter>main>section,.carrot-initial-enter>.dashboard-layout{animation:carrot-part-in .32s cubic-bezier(.2,.7,.2,1) .06s backwards}
+.carrot-initial-enter>main>section:nth-child(2){animation-delay:.12s}
+.carrot-initial-enter>main>section:nth-child(3){animation-delay:.17s}
+.carrot-initial-enter>main>section:nth-child(4){animation-delay:.22s}
+.carrot-initial-enter>.site-footer{animation:carrot-part-in .32s ease-out .2s backwards}
+@keyframes carrot-fade-in{from{opacity:.35}to{opacity:1}}
+@keyframes carrot-part-in{from{opacity:.25;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.carrot-page-loading{opacity:1;transition:none}.carrot-article-enter,.carrot-page-enter,.carrot-page-enter>section,.carrot-initial-enter>*{animation:none!important}}
+/* Compact footer: 45% of viewport width, with all original links retained. */
+.site-footer{font-size:1rem!important;padding:1.2rem 0 .85rem;margin-top:1rem}
+.site-footer .wrap{width:45vw!important;max-width:none!important;margin-inline:auto}
+.site-footer .footer-bg{display:flex;flex-direction:column;gap:.5rem;min-height:0;height:auto;padding: .7rem .9rem;border-radius:16px;position:relative}
+.site-footer .footer-brand{position:static;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;padding:0}
+.site-footer .footer-wordmark{font-size:1.8rem;line-height:1.05}
+.site-footer .footer-credit{font-size:.58rem;line-height:1.35;margin:0;text-align:right}
+.site-footer .footer-links{position:static;display:grid;grid-template-columns:1.35fr 1fr .75fr;gap:.6rem;padding:.55rem .65rem;border-radius:10px;margin:0;min-width:0}
+.site-footer .footer-group{grid-column:auto!important;order:initial!important;min-width:0;margin:0!important}
+.site-footer .footer-group h2{font-size:.64rem;line-height:1.3;margin:0 0 .37rem;letter-spacing:0}
+.site-footer .footer-docs,.site-footer .footer-list{display:flex;flex-wrap:wrap;gap:.22rem .65rem;align-items:flex-start}
+.site-footer .footer-docs a,.site-footer .footer-list a{font-size:.56rem;line-height:1.45;white-space:normal;overflow-wrap:anywhere;min-width:0}
+.site-footer .footer-note{font-size:.54rem;text-align:center;margin:.5rem 0 0;padding:0;line-height:1.5}
+body[data-current-lang]>footer{width:45vw;max-width:none;margin:1rem auto 0;padding:.7rem .4rem;gap:.5rem;font-size:.64rem;text-align:center}
+@media(max-width:1100px){.site-footer .wrap,body[data-current-lang]>footer{width:min(87vw,720px)!important}}
+@media(max-width:560px){.site-footer .wrap,body[data-current-lang]>footer{width:calc(100% - 1.5rem)!important}.site-footer .footer-bg{padding:.65rem}.site-footer .footer-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;padding:.55rem}.site-footer .footer-group--docs{grid-column:1/-1!important}.site-footer .footer-credit{font-size:.55rem}.site-footer .footer-docs a,.site-footer .footer-list a{font-size:.58rem}.site-header .nav-links a{font-size:.75rem}}
+
+.carrot-static-enter>.header{animation:carrot-part-in .28s ease-out backwards}.carrot-static-enter .wiki-doc-nav{animation:carrot-part-in .3s ease-out .03s backwards}.carrot-static-enter .wiki-doc-main{animation:carrot-part-in .32s ease-out .07s backwards}.carrot-static-enter .wiki-doc-toc{animation:carrot-fade-in .32s ease-out .12s backwards}
+
+
+/* Use the space between the logo and account controls instead of a right-aligned cluster. */
+@media(min-width:1041px){
+ .site-header .brand{flex:0 0 auto}
+ .site-header .nav-panel{flex:1 1 0;min-width:0;margin-left:0;gap:.9rem}
+ .site-header .nav-panel>nav{flex:1 1 0;min-width:0}
+ .site-header .nav-links{width:100%;display:flex;gap:.2rem;align-items:stretch}
+ .site-header .nav-links>li{flex:1 1 0;min-width:0}
+ .site-header .nav-links a{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:40px;white-space:nowrap;padding:.6rem .28rem}
+ .site-header .nav-actions{flex:0 0 auto}
+ body[data-current-lang] .header>nav{display:flex;flex:1 1 0;min-width:0;gap:.4rem}
+ body[data-current-lang] .header>nav>a{flex:1 1 0;text-align:center;white-space:nowrap}
+}
+
+/* Two-phase route transition: exit during data fetch, then reveal the new body. */
+.carrot-page-loading{opacity:.78;transition:opacity 90ms cubic-bezier(.4,0,.2,1)}
+.carrot-page-loading.carrot-page-departing{opacity:.12;transition:opacity 100ms ease-in}
+@media(prefers-reduced-motion:reduce){.carrot-page-loading.carrot-page-departing{opacity:1;transition:none}}
+.carrot-page-enter,.carrot-article-enter{animation:carrot-route-arrive 430ms cubic-bezier(.22,1,.36,1) backwards}
+.carrot-page-enter>section,.carrot-page-enter>.dash-panel{animation:none}
+@keyframes carrot-route-arrive{from{opacity:.12;translate:0 10px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce){.carrot-page-loading{opacity:1;transition:none}.carrot-page-enter,.carrot-article-enter{animation:none!important}}
