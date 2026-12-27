@@ -124,3 +124,12 @@ test('MDX safely renders declarative components and refuses executable or unsafe
  assert.doesNotMatch(await renderMdx('[unsafe](javascript:alert)'),/href=/);
  for(const bad of ['{process.env}', 'export const x = 1', '<script>bad</script>', '<Callout title={1}>Bad</Callout>', '<Button href="https://example.com" onClick="bad" />'])await assert.rejects(renderMdx(bad));
 });
+test('standalone information and rules appear before named categories without duplicates',async(t)=>{
+ const root=await temp(t),out=path.join(root,'out');
+ await buildWiki({outDir:out});
+ const html=await readFile(path.join(out,'wiki','index.html'),'utf8');
+ const nav=html.match(/<nav aria-label="Wiki">([\s\S]*?)<\/nav>/)[1];
+ assert.match(nav,/wiki-nav-standalone[\s\S]*?href="\/wiki\/information"[\s\S]*?href="\/wiki\/rules"[\s\S]*?wiki-nav-group/);
+ assert.equal((nav.match(/href="\/wiki\/rules"/g)||[]).length,1);
+ assert.match(await readFile(path.join(out,'wiki','information','index.html'),'utf8'),/edit\/main\/content\/information\.mdx/);
+});

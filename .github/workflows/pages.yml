@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['content/**', 'assets/**', 'adapter.mjs', 'mdx-render.mjs', 'package.json', 'package-lock.json', 'blocks.mjs', 'build.mjs', 'preview.mjs', 'cloudflare/**', 'tests/**', '.github/workflows/pages.yml']
+    paths: ['content/**', 'assets/**', 'adapter.mjs', 'mdx-render.mjs', 'sidebar.json', 'package.json', 'package-lock.json', 'blocks.mjs', 'build.mjs', 'preview.mjs', 'cloudflare/**', 'tests/**', '.github/workflows/pages.yml']
 permissions:
   contents: read
   pages: write

@@ -51,3 +51,5 @@
 .wiki-doc-body .wiki-button-row{gap:8px;flex-wrap:wrap}
 
 .wiki-callout{padding:1rem 1.2rem;margin:1.25rem 0;border-left:3px solid #ff8b2d;background:#17120e;border-radius:8px}.wiki-callout strong{display:block;margin-bottom:.5rem}
+
+.wiki-nav-standalone{margin-bottom:1.25rem}.wiki-nav-standalone .wiki-nav-link{font-weight:600;color:#d4d4d4}.wiki-nav-standalone .wiki-nav-link[aria-current=page]{color:#ff9e55}

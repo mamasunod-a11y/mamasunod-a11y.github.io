@@ -1,0 +1,24 @@
+{
+  "standalone": [
+    { "slug": "information", "titleRu": "Информация", "titleEn": "Information" },
+    { "slug": "rules", "titleRu": "Правила", "titleEn": "Rules" }
+  ],
+  "categories": [
+    {
+      "titleRu": "Основное",
+      "titleEn": "Essentials",
+      "folder": "",
+      "items": ["introduction", "start", "map"]
+    },
+    {
+      "titleRu": "Игровой контент",
+      "titleEn": "Game content",
+      "folder": "mods"
+    },
+    {
+      "titleRu": "Документы",
+      "titleEn": "Documents",
+      "folder": "docs"
+    }
+  ]
+}
