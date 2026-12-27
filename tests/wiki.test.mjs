@@ -96,3 +96,10 @@ test('GitHub edit link targets the actual source of each Wiki article',async(t)=
  const intro=await readFile(path.join(out,'wiki','index.html'),'utf8');
  assert.match(intro,/edit\/main\/build\.mjs/);
 });
+test('all Wiki pages include Carrot footer navigation and notice',async(t)=>{
+ const root=await temp(t),out=path.join(root,'out');await buildWiki({outDir:out});
+ const page=await readFile(path.join(out,'wiki','rules','index.html'),'utf8');
+ assert.match(page,/<footer class="site-footer">/);assert.match(page,/href="\/wiki\/docs\/privacy\/"/);
+ assert.match(page,/footer-wordmark/);assert.match(page,/https:\/\/discord\.gg\/CcySMkuZnk/);
+ assert.match(page,/wiki-footer\.css/);assert.ok((await readFile(path.join(out,'wiki','assets','wiki-footer.css'),'utf8')).includes('45vw'));
+});
