@@ -14,3 +14,12 @@ assert.equal(bad.status,502);
 
 test('Cloudflare default handler ignores ExecutionContext as fetch function',async()=>{const {default: worker}=await import('../cloudflare/worker.mjs');const original=globalThis.fetch;globalThis.fetch=async()=>new Response('live');try{const result=await worker.fetch(new Request('https://mc-carrot.party/wiki/rules'),{WIKI_PAGES_ORIGIN:'https://example.github.io/carrot-wiki'},{});assert.equal(result.status,200);assert.equal(await result.text(),'live')}finally{globalThis.fetch=original}});
 
+
+test('Wiki permits HTTPS Markdown images while keeping external scripts and connections blocked',async()=>{
+ const result=await proxyWiki(new Request('https://mc-carrot.party/wiki/'),{WIKI_PAGES_ORIGIN:'https://example.github.io'},async()=>new Response('ok'));
+ const csp=result.headers.get('Content-Security-Policy');
+ assert.match(csp,/img-src 'self' data: https:;/);
+ assert.match(csp,/script-src 'self'; style-src 'self';/);
+ assert.match(csp,/connect-src 'self';/);
+ assert.equal(result.headers.get('Referrer-Policy'),'no-referrer');
+});

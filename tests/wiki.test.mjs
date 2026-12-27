@@ -159,6 +159,23 @@ test('sidebar spacing stylesheet is served and separates standalone links from c
 
 test('Wiki articles omit update timestamp from public HTML and ship Markdown heading dividers',async(t)=>{
  const root=await temp(t),out=path.join(root,'out');await buildWiki({outDir:out});
- const article=await readFile(path.join(out,'wiki','information','index.html'),'utf8');assert.doesNotMatch(article,/class="updated"|<time datetime=/);assert.match(article,/wiki-article-v2\.css/);
- const css=await readFile(path.join(out,'wiki','assets','wiki-article-v2.css'),'utf8');assert.match(css,/\.wiki-doc-body h1,\.wiki-doc-body h2\{[^}]*border-bottom:1px solid/);
+ const article=await readFile(path.join(out,'wiki','information','index.html'),'utf8');assert.doesNotMatch(article,/class="updated"|<time datetime=/);assert.match(article,/wiki-article-v3\.css/);
+ const css=await readFile(path.join(out,'wiki','assets','wiki-article-v3.css'),'utf8');assert.match(css,/\.wiki-doc-body h1,\.wiki-doc-body h2\{[^}]*border-bottom:1px solid/);
+});
+
+test('GitHub-flavored Markdown renders responsive tables, task lists, footnotes and strikethrough',async()=>{
+ const {renderMdx}=await import('../mdx-render.mjs');
+ const source='| Item | Count |\n| --- | ---: |\n| Carrot | 5 |\n\n- [x] Done\n- [ ] Todo\n\n~~Old~~\n\nRead this[^note].\n\n[^note]: Example note.\n\nhttps://example.com/';
+ const html=await renderMdx(source,{lang:'ru'});
+ assert.match(html,/class="wiki-table-scroll"/);assert.match(html,/<table>/);assert.match(html,/<th[^>]+data-align="right">Count<\/th>/);
+ assert.match(html,/type="checkbox"/);assert.match(html,/<del>Old<\/del>/);assert.match(html,/href="#wiki-ru-fn-note"/);assert.match(html,/id="wiki-ru-fnref-note"/);assert.match(html,/href="https:\/\/example.com\//);
+ const en=await renderMdx(source,{lang:'en'});assert.match(en,/href="#wiki-en-fn-note"/);
+});
+test('rules have their own bilingual overview and generated section links without date or color switch',async(t)=>{
+ const root=await temp(t),out=path.join(root,'out');await buildWiki({outDir:out});
+ const rules=await readFile(path.join(out,'wiki','rules','index.html'),'utf8');
+ assert.match(rules,/class="wiki-rules-overview"/);assert.match(rules,/data-wiki-rule-links/);assert.match(rules,/wiki-navigation-v3\.mjs/);
+ assert.doesNotMatch(rules,/class="updated"|<time datetime=/);
+ const intro=await readFile(path.join(out,'wiki','index.html'),'utf8');assert.doesNotMatch(intro,/class="wiki-rules-overview"/);
+ const tools=await readFile(path.join(out,'wiki','assets','wiki-tools-v2.mjs'),'utf8');assert.match(tools,/data-wiki-rule-links/);
 });

@@ -19,8 +19,8 @@ export async function proxyWiki(request,env,fetchImpl=fetch){
   headers.set('location',PUBLIC+p+url.search);
  }
  headers.set('X-Content-Type-Options','nosniff');
- headers.set('Referrer-Policy','strict-origin-when-cross-origin');
- headers.set('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; object-src 'none'");
+ headers.set('Referrer-Policy','no-referrer');
+ headers.set('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; object-src 'none'");
  return new Response(request.method==='HEAD'?null:response.body,{status:response.status,headers});
 }
 export default {fetch:(request,env)=>proxyWiki(request,env)};

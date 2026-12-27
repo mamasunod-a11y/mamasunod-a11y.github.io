@@ -1,0 +1,25 @@
+/* Article headings use the same understated divider as GitHub's Markdown preview. */
+.wiki-doc-body h1,.wiki-doc-body h2{padding-bottom:.45em;border-bottom:1px solid #333}
+.wiki-doc-body h1:first-child,.wiki-doc-body h2:first-child{margin-top:0}
+
+/* GitHub-flavored Markdown: readable grid, accessible horizontal scroll, and task markers. */
+.wiki-doc-body .wiki-table-scroll{max-width:100%;overflow-x:auto;margin:1.2rem 0 1.6rem;border:1px solid #333;border-radius:10px;scrollbar-width:thin;scrollbar-color:#555 #111}
+.wiki-doc-body .wiki-table-scroll:focus-visible{outline:2px solid #ff8b2d;outline-offset:3px}
+.wiki-doc-body table{border-collapse:collapse;width:100%;min-width:max-content;text-align:left;font-size:.85rem;line-height:1.55}
+.wiki-doc-body th,.wiki-doc-body td{padding:.72rem .9rem;border-bottom:1px solid #2e2e2e;border-right:1px solid #2e2e2e;vertical-align:top;min-width:95px;max-width:34rem;white-space:normal;overflow-wrap:anywhere}
+.wiki-doc-body th:last-child,.wiki-doc-body td:last-child{border-right:0}
+.wiki-doc-body thead th{background:#171717;color:#fff;font-weight:650}
+.wiki-doc-body tbody tr:nth-child(even){background:#101010}
+.wiki-doc-body tbody tr:hover{background:#151515}
+.wiki-doc-body tbody tr:last-child td{border-bottom:0}
+.wiki-doc-body [data-align=right]{text-align:right}
+.wiki-doc-body [data-align=center]{text-align:center}
+.wiki-doc-body [data-align=left]{text-align:left}
+.wiki-doc-body .contains-task-list{list-style:none;padding-left:.7rem}
+.wiki-doc-body .task-list-item{list-style:none}
+.wiki-doc-body .task-list-item input[type=checkbox]{accent-color:#ff8b2d;margin:0 .55rem 0 0;vertical-align:middle;opacity:1}
+.wiki-doc-body del{color:#929292}
+.wiki-doc-body .footnotes{margin-top:2rem;border-top:1px solid #333;padding-top:1rem;font-size:.86rem}
+.wiki-doc-body .footnotes h2{border:0;margin:0 0 .6rem;font-size:1rem}
+.wiki-doc-body sup a[data-footnote-ref]{font-size:.72rem}
+@media(max-width:720px){.wiki-doc-body th,.wiki-doc-body td{padding:.65rem .7rem}.wiki-doc-body table{font-size:.78rem}}

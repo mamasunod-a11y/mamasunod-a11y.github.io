@@ -1,0 +1,13 @@
+
+/* Rules landing card: compact navigation chips, no date or color controls. */
+.wiki-rules-overview{border:1px solid #303030;border-radius:17px;background:#101010;padding:clamp(1.1rem,2vw,1.5rem);margin:0 0 1.65rem}
+.wiki-rules-eyebrow{color:#a1a1a1;font-size:.66rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin:.1rem 0 .7rem}
+.wiki-rules-overview h1{margin:0 0 .65rem;font-size:clamp(1.45rem,2.6vw,2.25rem)}
+.wiki-rules-overview .wiki-rules-description{color:#bcbcbc;font-size:.83rem;line-height:1.6;margin:0 0 1rem}
+.wiki-rule-links{display:flex;flex-wrap:wrap;gap:.45rem}
+.wiki-rule-links:empty{display:none}
+.wiki-rule-links a{display:inline-flex;align-items:center;gap:.45rem;border:1px solid #353535;background:#171717;color:#ddd;border-radius:8px;padding:.48rem .65rem;font-size:.74rem;line-height:1.3;text-decoration:none;transition:background .15s,border-color .15s;max-width:100%}
+.wiki-rule-links a:hover,.wiki-rule-links a:focus-visible{background:#21180f;border-color:#ff8b2d;color:#fff;outline:none}
+.wiki-rule-number{color:#ff9a4a;font-weight:700;min-width:1em;text-align:center;flex-shrink:0}
+.wiki-rule-links a span:last-child{overflow-wrap:anywhere}
+@media(max-width:720px){.wiki-rules-overview{padding:1rem;border-radius:12px}.wiki-rule-links a{min-height:36px;font-size:.71rem}}
