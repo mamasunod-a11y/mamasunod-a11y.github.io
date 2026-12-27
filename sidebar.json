@@ -11,9 +11,19 @@
       "items": ["introduction", "start", "map"]
     },
     {
-      "titleRu": "Игровой контент",
+      "titleRu": "безопасность акаунта",
+      "titleEn": "account security",
+      "folder": "security"
+    },
+    {
+      "titleRu": "Игровые механики",
       "titleEn": "Game content",
-      "folder": "mods"
+      "folder": "content"
+    },
+    {
+      "titleRu": "статьи",
+      "titleEn": "articles",
+      "folder": "articles"
     },
     {
       "titleRu": "Документы",
