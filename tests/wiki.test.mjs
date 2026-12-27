@@ -133,3 +133,11 @@ test('standalone information and rules appear before named categories without du
  assert.equal((nav.match(/href="\/wiki\/rules"/g)||[]).length,1);
  assert.match(await readFile(path.join(out,'wiki','information','index.html'),'utf8'),/edit\/main\/content\/information\.mdx/);
 });
+test('Wiki uses a wider sidebar, polished search and no global draft banner while preserving robots metadata',async(t)=>{
+ const root=await temp(t),out=path.join(root,'out');await buildWiki({outDir:out});
+ const html=await readFile(path.join(out,'wiki','index.html'),'utf8');
+ assert.doesNotMatch(html,/wiki-preview-notice/);assert.match(html,/noindex,nofollow/);
+ assert.match(html,/wiki-search-field/);assert.match(html,/wiki-search-icon/);assert.match(html,/aria-controls="wiki-search-results"/);
+ const css=await readFile(path.join(out,'wiki','assets','wiki-sidebar-v2.css'),'utf8');
+ assert.match(css,/300px/);assert.match(css,/focus-within/);assert.match(css,/@media/);
+});
