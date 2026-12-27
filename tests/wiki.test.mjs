@@ -155,3 +155,10 @@ test('sidebar spacing stylesheet is served and separates standalone links from c
  const page=await readFile(path.join(out,'wiki','index.html'),'utf8');assert.match(page,/wiki-sidebar-v3\.css/);
  const css=await readFile(path.join(out,'wiki','assets','wiki-sidebar-v3.css'),'utf8');assert.match(css,/flex-direction:column;gap:1\.55rem/);assert.match(css,/wiki-nav-standalone/);
 });
+
+
+test('Wiki articles omit update timestamp from public HTML and ship Markdown heading dividers',async(t)=>{
+ const root=await temp(t),out=path.join(root,'out');await buildWiki({outDir:out});
+ const article=await readFile(path.join(out,'wiki','information','index.html'),'utf8');assert.doesNotMatch(article,/class="updated"|<time datetime=/);assert.match(article,/wiki-article-v2\.css/);
+ const css=await readFile(path.join(out,'wiki','assets','wiki-article-v2.css'),'utf8');assert.match(css,/\.wiki-doc-body h1,\.wiki-doc-body h2\{[^}]*border-bottom:1px solid/);
+});
