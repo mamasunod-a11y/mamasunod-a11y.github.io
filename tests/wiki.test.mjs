@@ -8,7 +8,7 @@ import {buildWiki} from '../build.mjs';
 async function temp(t){const dir=await mkdtemp(path.join(os.tmpdir(),'carrot-wiki-'));t.after(()=>rm(dir,{recursive:true,force:true}));return dir}
 test('nested slug and traversal validation',()=>{
  assert.equal(validateSlug('mods/voicechat'),'mods/voicechat');
- for(const s of ['', '../rules', '/rules', 'mods/../../x','mods//x','mods\\rules','rules.md','%2e%2e/test','mods/con','assets','index','404','x?y']) assert.throws(()=>validateSlug(s),{status:400});
+ for(const s of ['', '../rules', '/rules', 'mods/../../x','mods//x','mods\\rules','rules.mdx','%2e%2e/test','mods/con','assets','index','404','x?y']) assert.throws(()=>validateSlug(s),{status:400});
 });
 test('local store seeds content, saves revision and history without publishing',async(t)=>{
  const root=await temp(t); const store=createWikiStore({dataDir:path.join(root,'content'),github:null});
@@ -16,8 +16,8 @@ test('local store seeds content, saves revision and history without publishing',
  const old=await store.getPage('rules'); assert.ok(old.revision); assert.ok(old.markdownEn);
  const next=await store.savePage('rules',{...old,titleRu:'Новые правила',markdownRu:'# Правила\nТест.'},{actorId:'owner'});
  assert.notEqual(next.revision,old.revision); assert.equal((await store.getPage('rules')).titleRu,'Новые правила');
- assert.match(await readFile(path.join(root,'content','rules.md'),'utf8'),/Тест/);
- assert.match(await readFile(path.join(root,'history','rules',old.revision+'.md'),'utf8'),/carrot:ru/);
+ assert.match(await readFile(path.join(root,'content','rules.mdx'),'utf8'),/Тест/);
+ assert.match(await readFile(path.join(root,'history','rules',old.revision+'.mdx'),'utf8'),/carrot:ru/);
  await assert.rejects(store.savePage('rules',{...old,titleRu:'Повтор'}),{status:409});
  await assert.rejects(store.getPage('../bad'),{status:400});
 });
@@ -26,7 +26,7 @@ test('new nested page, field limits and marker injection',async(t)=>{
  assert.equal(await store.getPage('mods/new-one'),null);
  const next=await store.savePage('mods/new-one',{titleRu:'Мод',titleEn:'Mod',markdownRu:'Текст',markdownEn:'Text'});
  assert.equal(next.slug,'mods/new-one');
- await assert.rejects(store.savePage('bad',{titleRu:'A',titleEn:'B',markdownRu:'<!-- carrot:en -->',markdownEn:'text'}),{status:400});
+ await assert.rejects(store.savePage('bad',{titleRu:'A',titleEn:'B',markdownRu:'{/* carrot:en */}',markdownEn:'text'}),{status:400});
  await assert.rejects(store.savePage('bad',{titleRu:'A',titleEn:'B',markdownRu:'x'.repeat(150001),markdownEn:'text'}),{status:400});
 });
 test('sanitizer prevents XSS, preserves Markdown and legitimate links',()=>{
@@ -50,7 +50,7 @@ test('configured mock GitHub commit sends one canonical markdown file',async(t)=
   return new Response(JSON.stringify({commit:{sha:'test-commit'}}),{status:200});
  };
  const store=createWikiStore({dataDir:path.join(root,'content'),github:{repo:'owner/wiki',token:'fake-local-test'},fetchImpl:mocked});
- const old=await store.getPage('rules');oldText=await readFile(path.join(root,'content','rules.md'),'utf8');
+ const old=await store.getPage('rules');oldText=await readFile(path.join(root,'content','rules.mdx'),'utf8');
  const page=await store.savePage('rules',{...old,markdownRu:'**новое**'});
  assert.deepEqual(hits.map(x=>x.method),['GET','PUT']); assert.equal(JSON.parse(hits[1].body).sha,'remote'); assert.match(Buffer.from(JSON.parse(hits[1].body).content,'base64').toString(),/новое/);
  assert.equal((await store.getPage('rules')).revision,page.revision);
@@ -91,10 +91,10 @@ test('wiki media is content addressed, raster only, and portable to static build
 test('GitHub edit link targets the actual source of each Wiki article',async(t)=>{
  const root=await temp(t),out=path.join(root,'out');await buildWiki({outDir:out});
  const nested=await readFile(path.join(out,'wiki','mods','voxy','index.html'),'utf8');
- assert.match(nested,/https:\/\/github\.com\/mamasunod-a11y\/mamasunod-a11y\.github\.io\/edit\/main\/content\/mods\/voxy\.md/);
+ assert.match(nested,/https:\/\/github\.com\/mamasunod-a11y\/mamasunod-a11y\.github\.io\/edit\/main\/content\/mods\/voxy\.mdx/);
  assert.match(nested,/Редактировать на GitHub/);
  const intro=await readFile(path.join(out,'wiki','index.html'),'utf8');
- assert.match(intro,/edit\/main\/build\.mjs/);
+ assert.match(intro,/edit\/main\/content\/introduction\.mdx/);
 });
 test('all Wiki pages include Carrot footer navigation and notice',async(t)=>{
  const root=await temp(t),out=path.join(root,'out');await buildWiki({outDir:out});
@@ -102,4 +102,25 @@ test('all Wiki pages include Carrot footer navigation and notice',async(t)=>{
  assert.match(page,/<footer class="site-footer">/);assert.match(page,/href="\/wiki\/docs\/privacy\/"/);
  assert.match(page,/footer-wordmark/);assert.match(page,/https:\/\/discord\.gg\/CcySMkuZnk/);
  assert.match(page,/wiki-footer\.css/);assert.ok((await readFile(path.join(out,'wiki','assets','wiki-footer.css'),'utf8')).includes('45vw'));
+}); 
+test('introduction is an editable MDX article rendered at the original Wiki home with bilingual content and no duplicate navigation',async(t)=>{
+ const root=await temp(t),content=path.join(root,'content'),out=path.join(root,'out');
+ const store=createWikiStore({dataDir:content,github:null});
+ const intro=await store.getPage('introduction');
+ assert.ok(intro,'introduction must be stored as content');
+ await store.savePage('introduction',{...intro,markdownRu:'Тест введения\n\n<Callout>Важная информация</Callout>',markdownEn:'Intro test'});
+ await buildWiki({outDir:out,dataDir:content});
+ const html=await readFile(path.join(out,'wiki','index.html'),'utf8');
+ assert.match(html,/Тест введения/);assert.match(html,/Intro test/);assert.match(html,/class="wiki-callout"/);
+ assert.match(html,/edit\/main\/content\/introduction\.mdx/);
+ assert.equal((html.match(/class="wiki-nav-link"[^>]+aria-current="page"/g)||[]).length,1);
+ assert.ok(JSON.parse(await readFile(path.join(out,'wiki','search-index.json'),'utf8')).some(x=>x.slug==='introduction'));
+ assert.match(await readFile(path.join(content,'introduction.mdx'),'utf8'),/Тест введения/);
+});
+test('MDX safely renders declarative components and refuses executable or unsafe JSX',async()=>{
+ const {renderMdx}=await import('../mdx-render.mjs');
+ assert.match(await renderMdx('<Callout title="Notice">Hello</Callout>'),/class="wiki-callout"/);
+ assert.match(await renderMdx('<Button href="/wiki/" text="Open" />'),/href="\/wiki\/"/);
+ assert.doesNotMatch(await renderMdx('[unsafe](javascript:alert)'),/href=/);
+ for(const bad of ['{process.env}', 'export const x = 1', '<script>bad</script>', '<Callout title={1}>Bad</Callout>', '<Button href="https://example.com" onClick="bad" />'])await assert.rejects(renderMdx(bad));
 });

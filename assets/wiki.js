@@ -11,7 +11,7 @@
  const needle=input.value.trim().toLowerCase();if(needle!==q)return;
  const title=lang==='en'?'titleEn':'titleRu',text=lang==='en'?'textEn':'textRu';const matches=index.filter(x=>String(x[title]+' '+x[text]).toLowerCase().includes(q)).slice(0,10);
  if(!matches.length){results.textContent=lang==='en'?'No results':'Ничего не найдено';return}
- for(const p of matches){if(!/^[a-z0-9-]+(?:\/[a-z0-9-]+)*$/.test(p.slug))continue;const a=document.createElement('a');a.href='/wiki/'+p.slug;a.textContent=p[title];results.append(a)}
+ for(const p of matches){if(!/^[a-z0-9-]+(?:\/[a-z0-9-]+)*$/.test(p.slug))continue;const a=document.createElement('a');a.href=p.slug==='introduction'?'/wiki/':'/wiki/'+p.slug;a.textContent=p[title];results.append(a)}
  }catch{results.textContent=lang==='en'?'Search unavailable':'Поиск недоступен'}}
  document.querySelector('[data-lang-toggle]')?.addEventListener('click',()=>setLang(lang==='ru'?'en':'ru'));if(input)input.addEventListener('input',search);setLang(lang);
 })();

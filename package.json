@@ -1,0 +1,23 @@
+{
+  "name": "carrot-wiki",
+  "version": "1.0.0",
+  "description": "Public bilingual documentation preview. All rules and legal documents are drafts. No account, token, server or private data is published. Use Node.js 24 to build: node build.mjs. GitHub Pages deploys using the included workflow.",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "build": "node build.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@mdx-js/mdx": "3.1.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "private": true
+}

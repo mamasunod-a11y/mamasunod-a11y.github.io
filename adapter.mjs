@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const here=path.dirname(fileURLToPath(import.meta.url));
 const seedDir=path.join(here,'content');
-const RU='<!-- carrot:ru -->', EN='<!-- carrot:en -->', META='<!-- carrot:page ';
+const RU='{/* carrot:ru */}', EN='{/* carrot:en */}', META='{/* carrot:page ';
 const reserved=new Set(['assets','index','404','search-index','search','.','..','con','prn','aux','nul',...Array.from({length:9},(_,i)=>'com'+(i+1)),...Array.from({length:9},(_,i)=>'lpt'+(i+1))]);
 function fail(status,message){return Object.assign(new Error(message),{status,statusCode:status})}
 export function validateSlug(slug){
@@ -15,16 +15,16 @@ export function validateSlug(slug){
 }
 function normalize(x){return x.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n')}
 function digest(x){return createHash('sha256').update(normalize(x),'utf8').digest('hex')}
-function title(x){if(typeof x!=='string'||!x.trim()||x.length>160||/[\r\n\x00-\x1f]/.test(x)||x.includes('-->'))throw fail(400,'Invalid page title');return x.trim()}
+function title(x){if(typeof x!=='string'||!x.trim()||x.length>160||/[\r\n\x00-\x1f]/.test(x)||x.includes('*/'))throw fail(400,'Invalid page title');return x.trim()}
 function markdown(x){if(typeof x!=='string'||x.length>150000||x.includes('\0')||x.includes(RU)||x.includes(EN))throw fail(400,'Invalid or too long wiki Markdown');return normalize(x).trim()}
 export function encodePage(input,{updatedAt=new Date().toISOString()}={}){
  const meta={titleRu:title(input.titleRu),titleEn:title(input.titleEn),updatedAt};
- return META+JSON.stringify(meta)+' -->\n\n'+RU+'\n'+markdown(input.markdownRu)+'\n\n'+EN+'\n'+markdown(input.markdownEn)+'\n';
+ return META+JSON.stringify(meta)+' */}\n\n'+RU+'\n'+markdown(input.markdownRu)+'\n\n'+EN+'\n'+markdown(input.markdownEn)+'\n';
 }
 export function decodePage(slug,text){
  validateSlug(slug);text=normalize(text);
  const first=text.split('\n',1)[0];
- if(!first.startsWith(META)||!first.endsWith(' -->'))throw fail(422,'Invalid page metadata');
+ if(!first.startsWith(META)||!first.endsWith(' */}'))throw fail(422,'Invalid page metadata');
  let meta; try{meta=JSON.parse(first.slice(META.length,-4))}catch{throw fail(422,'Invalid page metadata')}
  const sections=text.slice(first.length).split(RU);
  if(sections.length!==2||sections[0].trim())throw fail(422,'Invalid RU section');
@@ -78,7 +78,7 @@ async function scan(dir,rel=''){
  for(const e of entries){
   if(e.isSymbolicLink())throw fail(400,'Symbolic links are not allowed in wiki content');
   if(e.isDirectory()){results.push(...await scan(path.join(dir,e.name),rel?rel+'/'+e.name:e.name));continue}
-  if(e.isFile()&&e.name.endsWith('.md')){const slug=(rel?rel+'/':'')+e.name.slice(0,-3);validateSlug(slug);results.push(slug)}
+  if(e.isFile()&&e.name.endsWith('.mdx')){const slug=(rel?rel+'/':'')+e.name.slice(0,-4);validateSlug(slug);results.push(slug)}
  }
  return results.sort();
 }
@@ -87,7 +87,7 @@ async function safeFile(base,slug){
  const parts=slug.split('/');
  const dirs=[base]; let next=base;
  for(const part of parts.slice(0,-1)){next=path.join(next,part);dirs.push(next)}
- const target=path.join(next,parts.at(-1)+'.md');
+ const target=path.join(next,parts.at(-1)+'.mdx');
  for(const p of [...dirs,target]){
   try{const stat=await fs.lstat(p);if(stat.isSymbolicLink())throw fail(400,'Symbolic links are not allowed in wiki content');}
   catch(e){if(e.code!=='ENOENT')throw e}
@@ -108,7 +108,7 @@ function normalizeGithub(config){
  return {repo:config.repo,token:config.token,branch,prefix};
 }
 async function commitGithub(config,slug,oldRaw,newRaw,fetchImpl){
- const api='https://api.github.com/repos/'+config.repo+'/contents/'+[...config.prefix.split('/'),...slug.split('/').slice(0,-1),slug.split('/').at(-1)+'.md'].map(encodeURIComponent).join('/');
+ const api='https://api.github.com/repos/'+config.repo+'/contents/'+[...config.prefix.split('/'),...slug.split('/').slice(0,-1),slug.split('/').at(-1)+'.mdx'].map(encodeURIComponent).join('/');
  const headers={Accept:'application/vnd.github+json',Authorization:'Bearer '+config.token,'X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'};
  let response;
  try{response=await fetchImpl(api+'?ref='+encodeURIComponent(config.branch),{headers,redirect:'error',signal:AbortSignal.timeout(10000)})}catch{throw fail(502,'Wiki GitHub could not be reached')}
@@ -148,7 +148,7 @@ export function createWikiStore({dataDir=seedDir,github,fetchImpl=globalThis.fet
    if((current&&input.revision!==current.revision)||(!current&&input.revision!==undefined&&input.revision!==null))throw fail(409,'Wiki page changed, reload before editing');
    const encoded=encodePage(input);
    if(gh)await commitGithub(gh,slug,old.text,encoded,fetchImpl);
-   if(current){const historyFile=path.join(history,...slug.split('/'),current.revision+'.md');await fs.mkdir(path.dirname(historyFile),{recursive:true});try{await fs.writeFile(historyFile,old.text,{encoding:'utf8',flag:'wx'})}catch(e){if(e.code!=='EEXIST')throw e}}
+   if(current){const historyFile=path.join(history,...slug.split('/'),current.revision+'.mdx');await fs.mkdir(path.dirname(historyFile),{recursive:true});try{await fs.writeFile(historyFile,old.text,{encoding:'utf8',flag:'wx'})}catch(e){if(e.code!=='EEXIST')throw e}}
    await atomic(old.file,encoded);return decodePage(slug,encoded);
   });
   queue=op.catch(()=>{});return op;

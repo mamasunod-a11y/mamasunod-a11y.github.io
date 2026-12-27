@@ -3,3 +3,6 @@ dist/
 .env
 .env.*
 !*example
+
+node_modules/
+migrate-mdx-local.mjs
