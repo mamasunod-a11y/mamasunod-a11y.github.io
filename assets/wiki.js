@@ -13,6 +13,6 @@
  if(!matches.length){results.textContent=lang==='en'?'No results':'Ничего не найдено';return}
  for(const p of matches){if(!/^[a-z0-9-]+(?:\/[a-z0-9-]+)*$/.test(p.slug))continue;const a=document.createElement('a');a.href='/wiki/'+p.slug;a.textContent=p[title];results.append(a)}
  }catch{results.textContent=lang==='en'?'Search unavailable':'Поиск недоступен'}}
- if(input)input.addEventListener('input',search);setLang(lang);
+ document.querySelector('[data-lang-toggle]')?.addEventListener('click',()=>setLang(lang==='ru'?'en':'ru'));if(input)input.addEventListener('input',search);setLang(lang);
 })();
 
