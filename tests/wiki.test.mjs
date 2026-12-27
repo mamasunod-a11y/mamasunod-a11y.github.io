@@ -141,3 +141,11 @@ test('Wiki uses a wider sidebar, polished search and no global draft banner whil
  const css=await readFile(path.join(out,'wiki','assets','wiki-sidebar-v2.css'),'utf8');
  assert.match(css,/300px/);assert.match(css,/focus-within/);assert.match(css,/@media/);
 });
+test('search script publishes a versioned asset and sends introduction to the actual Wiki home',async(t)=>{
+ const root=await temp(t),out=path.join(root,'out');await buildWiki({outDir:out});
+ const html=await readFile(path.join(out,'wiki','index.html'),'utf8');
+ assert.match(html,/\/wiki\/assets\/wiki-search-v2\.js/);
+ const js=await readFile(path.join(out,'wiki','assets','wiki-search-v2.js'),'utf8');
+ assert.match(js,/p\.slug==='introduction'\?'\/wiki\/'/);
+ assert.match(js,/\.sort\(/);
+});
