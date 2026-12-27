@@ -88,3 +88,11 @@ test('wiki media is content addressed, raster only, and portable to static build
  const out=path.join(root,'dist');await buildWiki({outDir:out,dataDir:dir});
  assert.deepEqual(await readFile(path.join(out,'wiki/assets/uploads',result.name)),png);
 });
+test('GitHub edit link targets the actual source of each Wiki article',async(t)=>{
+ const root=await temp(t),out=path.join(root,'out');await buildWiki({outDir:out});
+ const nested=await readFile(path.join(out,'wiki','mods','voxy','index.html'),'utf8');
+ assert.match(nested,/https:\/\/github\.com\/mamasunod-a11y\/mamasunod-a11y\.github\.io\/edit\/main\/content\/mods\/voxy\.md/);
+ assert.match(nested,/Редактировать на GitHub/);
+ const intro=await readFile(path.join(out,'wiki','index.html'),'utf8');
+ assert.match(intro,/edit\/main\/build\.mjs/);
+});
