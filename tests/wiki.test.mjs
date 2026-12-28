@@ -179,3 +179,11 @@ test('rules have their own bilingual overview and generated section links withou
  const intro=await readFile(path.join(out,'wiki','index.html'),'utf8');assert.doesNotMatch(intro,/class="wiki-rules-overview"/);
  const tools=await readFile(path.join(out,'wiki','assets','wiki-tools-v2.mjs'),'utf8');assert.match(tools,/data-wiki-rule-links/);
 });
+test('configured Wiki categories match the article breadcrumbs and sidebar',async(t)=>{
+ const out=path.join(await temp(t),'out');await buildWiki({outDir:out});
+ for(const [slug,ru,en] of [['content/crafts','Игровые механики','Game content'],['security/account-safety','Безопасность аккаунта','Account security'],['articles/useful-commands','Статьи','Articles'],['docs/contacts','Документы','Documents']]){
+  const page=await readFile(path.join(out,'wiki',slug,'index.html'),'utf8');
+  const breadcrumb=page.match(/<nav class="wiki-breadcrumb".*?<\/nav>/s)?.[0]??'';
+  assert.ok(breadcrumb.includes(ru)&&breadcrumb.includes(en),slug+' has incorrect breadcrumb');
+ }
+});

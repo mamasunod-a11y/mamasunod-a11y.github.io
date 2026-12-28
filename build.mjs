@@ -46,7 +46,11 @@ function wikiFooter(){
 
 function layout({page,pages,sidebar,kind='article'}){
  const slug=page?.slug??'',titleRu=page?.titleRu??(kind==='404'?'404 — Страница не найдена':'Введение'),titleEn=page?.titleEn??(kind==='404'?'404 — Page not found':'Introduction');
- const breadcrumb='<nav class="wiki-breadcrumb" aria-label="Breadcrumb"><a href="/">'+H('Главная','Home')+'</a><span>/</span><a href="/wiki/">Wiki</a><span>/</span><span>'+H(slug.startsWith('mods/')?'Игровой контент':slug.startsWith('docs/')?'Документы':'Основное',slug.startsWith('mods/')?'Game content':slug.startsWith('docs/')?'Documents':'Essentials')+'</span></nav>';
+ const categories=sidebar.categories||[];
+ const category=categories.find(c=>(c.items||[]).some(x=>(typeof x==='string'?x:x?.slug)===slug))??categories.find(c=>typeof c.folder==='string'&&(c.folder?slug.startsWith(c.folder+'/'):!slug.includes('/')));
+ const categoryRu=category?.titleRu??(slug.startsWith('mods/')?'Игровой контент':slug.startsWith('docs/')?'Документы':'Основное');
+ const categoryEn=category?.titleEn??(slug.startsWith('mods/')?'Game content':slug.startsWith('docs/')?'Documents':'Essentials');
+ const breadcrumb='<nav class="wiki-breadcrumb" aria-label="Breadcrumb"><a href="/">'+H('Главная','Home')+'</a><span>/</span><a href="/wiki/">Wiki</a><span>/</span><span>'+H(categoryRu,categoryEn)+'</span></nav>';
  const title=slug==='rules'?'<section class="wiki-rules-overview"><p class="wiki-rules-eyebrow">Carrot Wiki</p><h1>'+H(titleRu,titleEn)+'</h1><p class="wiki-rules-description">'+H('Правила сервера Carrot MC. Выбери раздел, чтобы быстро перейти к нему.','Carrot MC server rules. Choose a section to jump to it.')+'</p><nav class="wiki-rule-links" data-wiki-rule-links aria-label="Rule sections"></nav></section>':'<h1>'+H(titleRu,titleEn)+'</h1>';
  const main=breadcrumb+title+'<div class="wiki-doc-body article">'+(kind==='article'?'<div data-language="ru" lang="ru">'+page.htmlRu+'</div><div data-language="en" lang="en">'+page.htmlEn+'</div>':kind==='404'?'<p>'+H('Кажется, эта страница ещё не выросла.','Looks like this page has not grown yet.')+'</p><a class="button" href="/wiki/">'+H('Назад в базу знаний','Back to knowledge base')+'</a>':'')+'</div>';
  const editPath=kind==='article'?'content/'+page.slug.split('/').map(encodeURIComponent).join('/')+'.mdx':null;
