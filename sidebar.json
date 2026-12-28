@@ -8,27 +8,31 @@
       "titleRu": "Основное",
       "titleEn": "Essentials",
       "folder": "",
-      "items": ["introduction", "start", "map"]
+      "items": ["introduction", "start"]
     },
     {
       "titleRu": "безопасность акаунта",
       "titleEn": "account security",
       "folder": "security"
+      "items": [""]
     },
     {
       "titleRu": "Игровые механики",
       "titleEn": "Game content",
       "folder": "content"
+      "items": [""]
     },
     {
       "titleRu": "статьи",
       "titleEn": "articles",
       "folder": "articles"
+      "items": [""]
     },
     {
       "titleRu": "Документы",
       "titleEn": "Documents",
       "folder": "docs"
+      "items": [""]
     }
   ]
 }
