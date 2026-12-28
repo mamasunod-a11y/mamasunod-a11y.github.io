@@ -23,3 +23,9 @@ test('rules navigation follows real rule numbers and nested sections',()=>{
  ]);
  assert.equal(ruleSections(entries,'en')[0].label,'General provisions');
 });
+
+test('rules TOC excludes explanatory headings but normal articles keep all heading levels',()=>{
+ const tags=['H1','H2','H3','H4','H5','H6'];
+ assert.deepEqual(tags.filter(tag=>wiki.showTocHeading(tag,true)),['H1','H2']);
+ assert.deepEqual(tags.filter(tag=>wiki.showTocHeading(tag,false)),tags);
+});
