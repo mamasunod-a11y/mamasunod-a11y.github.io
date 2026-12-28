@@ -7,7 +7,9 @@ const here=path.dirname(fileURLToPath(import.meta.url));
 const canonical='https://mc-carrot.party';
 const H=(ru,en)=>'<span data-language="ru" lang="ru">'+e(ru)+'</span><span data-language="en" lang="en">'+e(en)+'</span>';
 const route=slug=>slug==='introduction'?'/wiki/':'/wiki/'+slug;
+function visibleWikiPages(pages,config){const hidden=new Set(Array.isArray(config.hidden)?config.hidden:[]);return pages.filter(p=>!hidden.has(p.slug));}
 function sidebarNavigation(pages,config,current){
+ pages=visibleWikiPages(pages,config);
  const bySlug=new Map(pages.map(p=>[p.slug,p])),seen=new Set();
  const entry=x=>typeof x==='string'?{slug:x}:x;
  const link=x=>{const p=bySlug.get(x?.slug);if(!p||seen.has(p.slug))return '';seen.add(p.slug);return '<a class="wiki-nav-link"'+(p.slug===current?' aria-current="page"':'')+' href="'+route(p.slug)+'">'+H(x.titleRu||p.titleRu,x.titleEn||p.titleEn)+'</a>'};
@@ -74,7 +76,7 @@ export async function buildWiki({outDir=path.join(here,'dist'),dataDir=path.join
  await write('.nojekyll','');await write('index.html','<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Carrot Wiki</title><link rel="stylesheet" href="/wiki/assets/wiki.css"></head><body><main class="shell"><a href="/wiki/">Открыть Wiki / Open Wiki</a></main></body></html>');
  await write('wiki/index.html',previewHtml(layout({page:introduction,pages,sidebar})));await write('404.html',previewHtml(layout({pages,sidebar,kind:'404'})));await write('wiki/404.html',previewHtml(layout({pages,sidebar,kind:'404'})));
  for(const page of pages.filter(p=>p.slug!=='introduction'))await write('wiki/'+page.slug+'/index.html',previewHtml(layout({page,pages,sidebar})));
- await write('wiki/search-index.json',JSON.stringify(pages.map(p=>({slug:p.slug,titleRu:p.titleRu,titleEn:p.titleEn,textRu:p.markdownRu,textEn:p.markdownEn}))));
+ await write('wiki/search-index.json',JSON.stringify(visibleWikiPages(pages,sidebar).map(p=>({slug:p.slug,titleRu:p.titleRu,titleEn:p.titleEn,textRu:p.markdownRu,textEn:p.markdownEn}))));
  const assets=await readdir(path.join(here,'assets'),{withFileTypes:true});
  for(const a of assets){if(a.isFile()&&/^(wiki\.(css|js)|wiki-search-v2\.js|smooth-scroll\.mjs|wiki-tools\.mjs|wiki-tools-v[23]\.mjs|wiki-navigation-v[234]\.mjs|route-transition\.mjs|navigation-polish\.css|header-icons\.css|mobile-dock\.css|uicons-bold-rounded\.woff2|wiki-reference\.css|wiki-sidebar-v[23]\.css|wiki-article-v[23]\.css|wiki-rules\.css|wiki-layout-v4\.css|wiki-chrome-v[23]\.css|wiki-footer\.css|page-progress\.(mjs|css)|carrot-icon\.png|unbounded-(latin|cyrillic)\.woff2|dynapuff-latin\.woff2)$/.test(a.name))await copyFile(path.join(here,'assets',a.name),path.join(dir,'wiki','assets',a.name))}
  const images=await store.listMedia();if(images.length)await mkdir(path.join(dir,'wiki','assets','uploads'),{recursive:true});

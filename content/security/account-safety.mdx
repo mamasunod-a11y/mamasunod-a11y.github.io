@@ -12,6 +12,28 @@
 - Не передавай коды авторизации, ссылки на привязку или резервные коды.
 - Проверяй адрес сайта перед вводом данных.
 
+## Как подключить 2FA в Minecraft
+
+Двухфакторная аутентификация CarrotGuard добавляет к паролю меняющийся шестизначный код из приложения. Для обычного игрока подключение добровольное; для администрации обязательно.
+
+1. После обычного входа выполни `/2fa` (или `/cg2fa`). Откроется личная форма «Настройка Aegis».
+2. В поле «Пароль» введи действующий пароль от Minecraft. Если 2FA ещё нет, оставь поля кода и приглашения пустыми. Нажми «Подтвердить».
+3. В следующем окне нажми «Скопировать секрет». Это ключ только для твоего аккаунта; его нельзя отправлять другим.
+4. В приложении Aegis на телефоне нажми **+ → Ввести вручную**. Имя — Carrot MC, вставь секрет в поле «Секрет».
+5. Выбери параметры: TOTP, SHA-1, 6 цифр, 30 секунд. Сохрани запись.
+6. Вернись в личную форму Minecraft. Снова введи действующий пароль, а в поле «Код Aegis или резервный код» — текущий код из приложения. Подтверди.
+7. Сохрани восемь личных одноразовых резервных кодов, которые покажет CarrotGuard. Каждый код подходит только один раз.
+
+### Как входить после подключения
+
+Выполни `/login`, введи пароль и текущий шестизначный код Aegis в личном окне. Если телефон недоступен, можно применить один неиспользованный резервный код. Не отправляй пароль, секрет или код в общий чат.
+
+### Если код не принимается
+
+Проверь время на телефоне (автоматическая дата и время), правильную запись Carrot MC и введи свежий код. Форма действительна 120 секунд; при истечении открой её заново. Повторная команда `/2fa` на уже защищённом аккаунте требует действующий пароль и текущий код или резервный код; она заменяет резервные коды, а не отключает 2FA.
+
+Если потерял устройство и все резервные коды, обратись к администрации через [тикет](/report). Никогда не публикуй экран с секретным ключом.
+
 ## Подозрительная активность
 
 | Ситуация | Что делать |
@@ -36,6 +58,28 @@ Account security starts with your password and keeping control of your linked ac
 - Enable two-factor authentication on Discord and Google.
 - Do not share login codes, account-linking links or recovery codes.
 - Check the website address before entering any information.
+
+## Enable 2FA in Minecraft
+
+CarrotGuard two-factor authentication adds a rotating six-digit code to your password. Enrolment is optional for regular players and mandatory for staff.
+
+1. After signing in, run `/2fa` (or `/cg2fa`) to open the private Aegis setup form.
+2. Enter your CURRENT Minecraft password. If you have no existing 2FA, leave the code and invitation fields blank, then confirm.
+3. Select “Copy secret” in the next form. It is unique to your account; do not share it.
+4. In Aegis on your phone, choose **+ → Enter manually**. Name it Carrot MC and enter the secret.
+5. Select TOTP, SHA-1, 6 digits, 30 seconds. Save the entry.
+6. Return to Minecraft's private form. Enter your current password and the current Aegis code in the Aegis or recovery code field. Confirm.
+7. Store the eight personal single-use recovery codes displayed by CarrotGuard. Each works only once.
+
+### Future sign-ins
+
+Run `/login` and enter your password and current six-digit Aegis code in the private form. If your phone is unavailable, use one unused recovery code. Never send a password, secret or code in public chat.
+
+### If a code is rejected
+
+Check automatic date and time on your phone and select the Carrot MC entry. Enter a fresh code. The form expires after 120 seconds, so reopen it if needed. Running `/2fa` again on an already-secured account requires the current password and an existing Aegis or recovery code; it regenerates recovery codes, rather than disabling 2FA.
+
+If you have lost your device and all recovery codes, contact staff through a [ticket](/report). Never publish an image of your secret key.
 
 ## Suspicious activity
 

@@ -1,61 +1,263 @@
 {/* carrot:page {"titleRu":"Brewery","titleEn":"Brewery"} */}
 
 {/* carrot:ru */}
-Brewery добавляет в Minecraft особую систему приготовления игровых напитков. Результат зависит от рецепта, выбранных ингредиентов и обработки.
+Brewery превращает обычное зельеварение в отдельную игровую механику: можно создавать напитки в котле, обрабатывать их на варочной стойке и выдерживать в деревянных бочках.
+
+> Это справочник исключительно по предметам, таймерам и эффектам внутри Minecraft. Все 19 рецептов ниже взяты из стандартной конфигурации Brewery 3.1.1; администратор может изменить их. Рецепты Carrot MC и два авторских предложения указаны отдельно.
 
 ---
 
-## Оборудование
+## 1. Подготовь оборудование
 
-| Элемент | Назначение |
+| Предмет Minecraft | Для чего нужен |
 | --- | --- |
-| Котёл | Приготовление основы игрового напитка |
-| Стеклянные бутылочки | Получение приготовленного содержимого |
-| Варочная стойка | Дополнительный этап для некоторых рецептов |
-| Бочка | Выдержка, если она предусмотрена рецептом |
+| Котёл и источник тепла | Приготовление игровой основы |
+| Ведро воды | Наполнение котла |
+| Часы | Проверка времени приготовления |
+| Стеклянные бутылочки | Получение содержимого |
+| Варочная стойка и светящаяся пыль | Перегонка игровых предметов, если требуется |
+| Бочка | Выдержка готовящейся бутылочки |
 
-## Как работает приготовление
+## 2. Приготовление в котле
 
-1. Подготовь оборудование и игровые ингредиенты из рецепта.
-2. Начни приготовление основы в котле.
-3. Получи напиток в бутылочку.
-4. Выполни дополнительные этапы, только если они указаны в рецепте.
-5. Проверь название и качество полученного игрового предмета.
+1. Поставь котёл над источником тепла (например, костром, если он разрешён настройками плагина).
+2. Наполни котёл водой.
+3. Держи нужные игровые ингредиенты в руке и добавляй их правой кнопкой мыши согласно таблице.
+4. Засеки необходимое время в реальных минутах. Для проверки нажми на котёл часами в руке.
+5. Забери готовящуюся смесь стеклянной бутылочкой. Если по рецепту не нужны следующие этапы, на этом процесс закончен.
 
-### Каталог напитков
+**Важно:** время и количество предметов влияют на игровое качество. Не смешивай разные рецепты в одном котле.
 
-Точные названия, игровые ингредиенты, длительность и другие параметры будут внесены после проверки конфигурации Carrot MC. Не считай стандартные рецепты из интернета гарантированно доступными у нас.
+## 3. Варочная стойка
 
-> Brewery описывает исключительно механику Minecraft; результат зависит от настроек плагина.
+Некоторым игровым рецептам нужна дополнительная обработка.
 
-[Страница проекта Brewery](https://github.com/DieReicheErethons/Brewery)
+- Помести бутылочки из котла в нижние ячейки варочной стойки.
+- В верхнюю ячейку положи светящуюся пыль. Плагин использует её как фильтр, она не расходуется.
+- Дождись указанного числа завершённых циклов. Не перепутай время одного цикла и количество циклов.
+
+Если в таблице стоит «—», этот этап не нужен.
+
+## 4. Бочки и выдержка
+
+Выдержка происходит в игровом мире. Один день Minecraft считается за один год выдержки в описании предмета (около 20 минут при обычной работе сервера). Выбирай тип дерева из рецепта.
+
+| Бочка | Вместимость | Как сделать |
+| --- | --- | --- |
+| Обычная бочка Minecraft | 6 бутылочек | Поставь ванильную бочку; считается дубовой |
+| Маленькая | 9 бутылочек | Собери форму из 8 деревянных ступеней, прикрепи табличку снизу справа, первая строка `Barrel` |
+| Большая | 27 бутылочек | Собери конструкцию из 18 досок, 16 ступеней и 5 заборов, установи кран и табличку `Barrel` |
+
+Когда конструкция распознана, появится сообщение о создании бочки. Нажми на бочку, положи бутылочки, дождись нужного количества игровых дней и забери их.
+
+[Наглядные схемы маленькой и большой бочек в оригинальном руководстве](https://github.com/DieReicheErethons/Brewery/wiki/Usage#aging).
+
+## 5. Все стандартные рецепты
+
+В таблицах указано количество **игровых предметов**, время работы Minecraft-котла, число и длительность циклов стойки, а также игровое время выдержки. «—» означает, что этап пропускается. Стандартный цикл стойки длится 40 секунд, если для рецепта не настроено другое значение.
+
+### Бочка без стойки
+
+| Игровой напиток | Предметы Minecraft | Котёл | Стойка (циклы × секунды) | Бочка / выдержка |
+| --- | --- | --- | --- | --- |
+| Пшеничное пиво | 3 × пшеница | 8 мин | — | берёза, 2 игр. дн. |
+| Пиво | 6 × пшеница | 8 мин | — | любая, 3 игр. дн. |
+| Тёмное пиво | 6 × пшеница | 8 мин | — | тёмный дуб, 8 игр. дн. |
+| Красное вино | 5 × сладкие ягоды | 5 мин | — | любая, 20 игр. дн. |
+| Медовуха | 6 × сахарный тростник | 3 мин | — | дуб, 4 игр. дн. |
+| Яблочная медовуха | 6 × сахарный тростник, 2 × яблоко | 4 мин | — | дуб, 4 игр. дн. |
+| Яблочный сидр | 14 × яблоко | 7 мин | — | любая, 3 игр. дн. |
+| Эгг-ног | 5 × яйцо, 2 × сахар, 1 × ведро молока | 2 мин | — | любая, 3 игр. дн. |
+
+### Котёл и варочная стойка
+
+| Игровой напиток | Предметы Minecraft | Котёл | Стойка (циклы × секунды) | Бочка / выдержка |
+| --- | --- | --- | --- | --- |
+| Яблочный ликёр | 12 × яблоко | 16 мин | 3 × 40 с | акация, 6 игр. дн. |
+| Виски | 10 × пшеница | 10 мин | 2 × 50 с | ель, 18 игр. дн. |
+| Ром | 18 × сахарный тростник | 6 мин | 2 × 30 с | дуб, 14 игр. дн. |
+| Водка | 10 × картофель | 15 мин | 3 × 40 с | — |
+| Грибная водка | 10 × картофель, 3 × красный гриб, 3 × коричневый гриб | 18 мин | 5 × 40 с | — |
+| Джин | 9 × пшеница, 6 × синие орхидеи или васильки, 1 × яблоко | 6 мин | 2 × 40 с | — |
+| Текила | 8 × кактус | 15 мин | 2 × 40 с | берёза, 12 игр. дн. |
+| Абсент* | 15 × короткая трава* | 3 мин | 6 × 80 с | — |
+| Зелёный абсент* | 17 × короткая трава*, 2 × ядовитый картофель | 5 мин | 6 × 85 с | — |
+
+### Другие игровые напитки и блюда
+
+| Игровой напиток | Предметы Minecraft | Котёл | Стойка (циклы × секунды) | Бочка / выдержка |
+| --- | --- | --- | --- | --- |
+| Картофельный суп* | 5 × картофель, 3 × короткая трава* | 3 мин | — | — |
+| Кофе | 12 × какао-бобы, 2 × ведро молока | 2 мин | — | — |
+
+\* **Совместимость:** в исходном конфиге 3.1.1 у двух вариантов абсента и супа указан старый материал `Grass`. На 26.3 нужно проверить, что администратор заменил его на `SHORT_GRASS`; до этого эти три рецепта могут не работать. У джина синие цветы — пользовательская группа `blue-flowers` из стандартного конфига (синие орхидеи или васильки).
+
+## 6. Авторские рецепты Carrot MC
+
+Два проекта необычных **игровых безалкогольных** напитков. Это предложения для будущего обновления, а не уже включённые рецепты сервера.
+
+| Название | Предметы Minecraft | Котёл | Стойка | Бочка |
+| --- | --- | --- | --- | --- |
+| Морковное сияние | 3 золотые моркови, 5 светящихся ягод, 2 сахарных тростника | 6 мин | — | берёзовая, 2 игр. дн. |
+| Эхо Края | 4 плода хоруса, 3 осколка аметиста, 1 сладкая ягода | 9 мин | 1 × 40 с | — |
+
+**Морковное сияние** — янтарный напиток коллекции Carrot. **Эхо Края** — сиреневый фантазийный напиток. Они не дают боевых преимуществ. Появятся только после добавления рецептов в конфигурацию Brewery и проверки на сервере.
+
+## 7. Качество и игровые эффекты
+
+Неверное количество предметов, время или древесина могут дать предмет низкого качества. Проверяй название и описание бутылочки. Некоторые стандартные напитки влияют на движение персонажа и накладывают игровые эффекты; они зависят от свойств рецепта и настроек сервера.
+
+## 8. Запечатывание бутылочек
+
+В Brewery есть отдельный стол запечатывания. Его стандартный рецепт для верстака:
+
+| 1-я ячейка | 2-я ячейка | 3-я ячейка |
+| --- | --- | --- |
+| Бутылочка | Бутылочка | — |
+| Доска | Доска | — |
+| Доска | Доска | — |
+
+Положи готовую игровую бутылочку в стол, если нужно сделать одинаковый предмет для торговли. После запечатывания её дальнейшая выдержка и обработка недоступны. Доступность стола зависит от серверной конфигурации.
+
+## 9. Полезные команды
+
+| Команда | Действие |
+| --- | --- |
+| `/brew info` | Посмотреть собственное игровое состояние |
+| `/brew unlabel` | Убрать подробную маркировку предмета (если разрешено) |
+| `/brew version` | Информация о версии плагина |
+
+Не удаляй Brewery-предметы из чужих бочек. Если рецепт не получается, проверь количество ингредиентов, таймер, число циклов, древесину и наличие рецепта у нас. При необходимости открой [тикет](/report).
+
+**Источники:** [конфигурация Brewery 3.1.1](https://github.com/DieReicheErethons/Brewery/blob/v3.1.1/resources/config/v13/en/config.yml) · [официальная инструкция](https://github.com/DieReicheErethons/Brewery/wiki/Usage) · [команды](https://github.com/DieReicheErethons/Brewery/wiki/Commands).
 
 {/* carrot:en */}
-Brewery adds a custom in-game drink crafting system to Minecraft. Results depend on the recipe, ingredients and processing stages.
+Brewery extends Minecraft potion crafting with its own in-game system: prepare drinks in a cauldron, process selected recipes in a brewing stand and age them in wooden barrels.
+
+> This is a guide to Minecraft items, in-game timers and effects only. The 19 recipes below come from Brewery 3.1.1's standard configuration; a server administrator can change them. The two original Carrot MC proposals are listed separately.
 
 ---
 
-## Equipment
+## 1. Equipment
 
-| Item | Purpose |
+| Minecraft item | Purpose |
 | --- | --- |
-| Cauldron | Prepare the base of an in-game drink |
-| Glass bottles | Collect the prepared contents |
-| Brewing stand | Additional processing for certain recipes |
-| Barrel | Age an item if the recipe requires it |
+| Cauldron and heat source | Prepare the in-game base |
+| Water bucket | Fill the cauldron |
+| Clock | Check preparation time |
+| Glass bottles | Collect the contents |
+| Brewing stand and glowstone dust | Process recipes that require distillation |
+| Barrel | Age the prepared bottles |
 
-## How it works
+## 2. Using the cauldron
 
-1. Prepare the equipment and in-game ingredients specified by the recipe.
-2. Prepare the base in a cauldron.
-3. Collect the result in a bottle.
-4. Complete any extra processing stages required by the recipe.
-5. Check the name and quality of the resulting game item.
+1. Place a cauldron over a heat source (a campfire if allowed by the plugin configuration).
+2. Fill the cauldron with water.
+3. Hold each required Minecraft ingredient and right-click the cauldron to add the specified quantity.
+4. Wait the required number of real minutes. Use a clock on the cauldron to check elapsed time.
+5. Collect the mixture with a glass bottle. If the recipe requires no further stages, it is complete.
 
-### Drink catalogue
+**Important:** timing and item quantities determine in-game quality. Do not combine different recipes in the same cauldron.
 
-Exact names, in-game ingredients, timings and other parameters will be documented after checking the Carrot MC configuration. Standard recipes found online may not be available here.
+## 3. Brewing stand
 
-> Brewery is an in-game Minecraft mechanic. Results depend on the plugin settings.
+Some Minecraft recipes require a further processing stage.
 
-[Brewery project](https://github.com/DieReicheErethons/Brewery)
+- Put the cauldron bottles in the lower slots.
+- Add glowstone dust to the upper slot. The plugin uses it as a reusable filter.
+- Wait for the specified number of completed cycles. Be sure to distinguish the number of cycles from the duration of each.
+
+A dash in the table means you can skip this stage.
+
+## 4. Barrels and ageing
+
+Ageing occurs inside the game. One Minecraft day counts as one year on the item's label (roughly 20 minutes during normal server operation). Use the wood type specified for the recipe.
+
+| Barrel | Capacity | Construction |
+| --- | --- | --- |
+| Regular Minecraft barrel | 6 bottles | Place the vanilla barrel; counted as oak |
+| Small | 9 bottles | Form a barrel from 8 wooden stairs, attach a sign in the lower-right position with `Barrel` on line one |
+| Large | 27 bottles | Build using 18 planks, 16 stairs and 5 fences, plus the spigot and `Barrel` sign |
+
+Once the plugin recognizes the structure, a barrel creation message appears. Open it, insert the bottles, wait the required number of Minecraft days, then retrieve them.
+
+[See the original guide's diagrams for small and large barrels](https://github.com/DieReicheErethons/Brewery/wiki/Usage#aging).
+
+## 5. All standard recipes
+
+The tables list **Minecraft item quantities**, cauldron time, brewing stand cycles and seconds per cycle, plus the barrel type and in-game ageing time. A dash means the stage is unnecessary. The default brewing stand cycle lasts 40 seconds unless the recipe specifies otherwise.
+
+### Barrel, without a brewing stand
+
+| In-game drink | Minecraft items | Cauldron | Brewing stand (cycles × seconds) | Barrel / age |
+| --- | --- | --- | --- | --- |
+| Wheat beer | 3 × wheat | 8 min | — | birch, 2 MC days |
+| Beer | 6 × wheat | 8 min | — | any, 3 MC days |
+| Dark beer | 6 × wheat | 8 min | — | dark oak, 8 MC days |
+| Red wine | 5 × sweet berries | 5 min | — | any, 20 MC days |
+| Mead | 6 × sugar cane | 3 min | — | oak, 4 MC days |
+| Apple mead | 6 × sugar cane, 2 × apple | 4 min | — | oak, 4 MC days |
+| Apple cider | 14 × apple | 7 min | — | any, 3 MC days |
+| Eggnog | 5 × egg, 2 × sugar, 1 × milk bucket | 2 min | — | any, 3 MC days |
+
+### Cauldron and brewing stand
+
+| In-game drink | Minecraft items | Cauldron | Brewing stand (cycles × seconds) | Barrel / age |
+| --- | --- | --- | --- | --- |
+| Apple liquor | 12 × apple | 16 min | 3 × 40 sec | acacia, 6 MC days |
+| Whiskey | 10 × wheat | 10 min | 2 × 50 sec | spruce, 18 MC days |
+| Rum | 18 × sugar cane | 6 min | 2 × 30 sec | oak, 14 MC days |
+| Vodka | 10 × potatoes | 15 min | 3 × 40 sec | — |
+| Mushroom vodka | 10 × potatoes, 3 × red mushroom, 3 × brown mushroom | 18 min | 5 × 40 sec | — |
+| Gin | 9 × wheat, 6 × blue orchids or cornflowers, 1 × apple | 6 min | 2 × 40 sec | — |
+| Tequila | 8 × cactus | 15 min | 2 × 40 sec | birch, 12 MC days |
+| Absinthe* | 15 × short grass* | 3 min | 6 × 80 sec | — |
+| Green absinthe* | 17 × short grass*, 2 × poisonous potato | 5 min | 6 × 85 sec | — |
+
+### Other in-game drinks and food
+
+| In-game drink | Minecraft items | Cauldron | Brewing stand (cycles × seconds) | Barrel / age |
+| --- | --- | --- | --- | --- |
+| Potato soup* | 5 × potatoes, 3 × short grass* | 3 min | — | — |
+| Coffee | 12 × cocoa beans, 2 × milk bucket | 2 min | — | — |
+
+\* **Compatibility:** the original 3.1.1 configuration refers to the obsolete `Grass` material for the two absinthe recipes and the soup. On 26.3 an administrator needs to verify that this has been changed to `SHORT_GRASS`; until then the three recipes may not work. Gin uses the custom `blue-flowers` group (blue orchids or cornflowers).
+
+## 6. Original Carrot MC recipes
+
+Two proposed unusual **non-alcoholic in-game drinks**. These are ideas for a future update, not currently enabled server recipes.
+
+| Name | Minecraft items | Cauldron | Brewing stand | Barrel |
+| --- | --- | --- | --- | --- |
+| Carrot Glow | 3 golden carrots, 5 glow berries, 2 sugar cane | 6 min | — | birch, 2 MC days |
+| End Echo | 4 chorus fruit, 3 amethyst shards, 1 sweet berry | 9 min | 1 × 40 sec | — |
+
+**Carrot Glow** is an amber Carrot-themed drink. **End Echo** is a lilac fantasy drink. They provide no combat advantages. They will only be available once added to Brewery's configuration and tested on the server.
+
+## 7. Quality and in-game effects
+
+The wrong item quantities, timing or wood can produce a low-quality item. Check each bottle's name and description. Some default drinks affect character movement or apply in-game effects depending on the recipe and server configuration.
+
+## 8. Sealing bottles
+
+Brewery includes a sealing table. Its standard crafting table recipe is:
+
+| Slot 1 | Slot 2 | Slot 3 |
+| --- | --- | --- |
+| Bottle | Bottle | — |
+| Plank | Plank | — |
+| Plank | Plank | — |
+
+Place a completed in-game bottle in the sealing table if you need a consistent item for trading. Sealed brews cannot be processed or aged further. Availability depends on the server configuration.
+
+## 9. Useful commands
+
+| Command | Purpose |
+| --- | --- |
+| `/brew info` | Check your character's current in-game state |
+| `/brew unlabel` | Hide the item's detailed label, if permitted |
+| `/brew version` | Plugin version information |
+
+Respect other players' barrels. If a recipe fails, check item quantities, cauldron time, number of cycles, wood type and whether the recipe is enabled. If needed, open a [ticket](/report).
+
+**Sources:** [Brewery 3.1.1 configuration](https://github.com/DieReicheErethons/Brewery/blob/v3.1.1/resources/config/v13/en/config.yml) · [official usage guide](https://github.com/DieReicheErethons/Brewery/wiki/Usage) · [commands](https://github.com/DieReicheErethons/Brewery/wiki/Commands).

@@ -1,59 +1,158 @@
 {/* carrot:page {"titleRu":"Кастомные порталы","titleEn":"Custom Portals"} */}
 
 {/* carrot:ru */}
-Кастомные порталы позволяют делать незер-порталы интересной формы и вписывать их в архитектуру. На сервере для этого используется Shapeless Portals.
+На Carrot MC установлен **Shapeless Portals 1.0** — плагин для создания незер-порталов необычной формы. Вместо стандартного прямоугольника можно построить арку, крест, ромб или другой замкнутый пиксельный контур. Портал по-прежнему ведёт между обычным миром и Незером, а не телепортирует в произвольную точку.
+
+## Материалы рамы
+
+По умолчанию в версии 1.0 разрешены два материала:
+
+| Блок | Назначение |
+| --- | --- |
+| Обсидиан | Обычная рама |
+| Плачущий обсидиан | Альтернативный материал рамы, можно сочетать с обычным |
+| Огниво | Для поджигания внутренней части портала |
+
+> Это заводские настройки плагина. Администрация Carrot MC может изменить материалы, размеры и разрешения. Действующие значения конфигурации сервера отдельно не проверялись.
+
+## Как выбрать форму
+
+Рама должна располагаться **в одной вертикальной плоскости**: либо вдоль оси X (восток–запад), либо вдоль оси Z (север–юг). Горизонтальный портал на полу, наклонная или объёмная рама не поддерживаются.
+
+Внутри оставь одну связанную область воздуха. Каждый её верхний, нижний и боковой сосед должен быть либо воздухом внутри, либо разрешённым блоком рамы. Диагональные углы заполнять не обязательно: проверка проходит по четырём сторонам блоков.
+
+![Схема трёх замкнутых рам: прямоугольник, арка и крест](/wiki/assets/uploads/de7a3089f5ac72d5f42ba88de443a694a1a25a12350763310b713771f10469e7.png)
+
+*Схема 1. Примеры форм: 1 — прямоугольник, 2 — арка, 3 — крест. Тёмно-серые блоки — обсидиан, фиолетовые с трещинами — плачущий обсидиан, тёмно-фиолетовая заливка — воздух внутри, оранжевая отметка — место поджигания.*
+
+В версии 1.0 по умолчанию действуют следующие пределы:
+
+- ширина внутренней области — не более 21 блока;
+- высота внутренней области — не более 21 блока;
+- минимум — один внутренний блок в общей связанной области.
+
+Минимум не является советом по размеру прохода: удобный портал лучше делать достаточно высоким и широким для игрока. Лимиты относятся именно к проёму, а не к внешнему размеру рамы.
+
+## Как активировать портал
+
+1. Выбери место на своей территории в обычном мире или Незере. В Краю этот плагин не создаёт порталы.
+2. Построй раму в одной вертикальной плоскости из разрешённых материалов. Оставь внутреннее пространство свободным.
+3. Найди нижний блок рамы, над которым есть воздух внутри. На той же высоте слева и справа по плоскости должны находиться блоки рамы.
+4. Используй огниво на верхней стороне этого нижнего блока **внутри** контура. Плагин проверит внутреннюю область и её границу. Если форма подходит, проём заполнится блоками незер-портала.
+5. Встань в активную область и дождись обычного перехода. Клиентский мод и отдельная команда для создания портала не нужны.
+
+## Почему портал может не зажечься
+
+![Схема неправильных рам: разрыв, неподходящий материал, препятствие в проёме](/wiki/assets/uploads/6700585550c0bb6782bb71e7b35264da17f3b56465112381f1ed09d4a12fc978.png)
+
+*Схема 2. Ошибки: 1 — отверстие в раме, 2 — блок рамы из неразрешённого материала, 3 — посторонний блок внутри проёма.*
+
+| Проблема | Что сделать |
+| --- | --- |
+| Появился огонь, но не портал | Проверь, что огонь находится внутри рамы над разрешённым нижним блоком |
+| В раме есть разрыв | Закрой все отверстия по горизонтали и вертикали |
+| Внутри вода, растения или другие блоки | Убери их: проверка рассчитана на обычный воздух и огонь |
+| Проём выходит за лимиты | Уменьши его ширину/высоту с учётом настроек сервера |
+| Рама повернута или объёмная | Перестрой её в одной вертикальной плоскости X–Y либо Z–Y |
+| Не хватает прав или портал защищён | Обратись к администрации; другой плагин или защита территории могут запретить создание |
+
+Если обычная небольшая рама из обсидиана работает, а сложная нет, сравни внутреннее пространство и место поджигания со схемами. Не ломай чужие порталы при проверке.
+
+## Как связать порталы
+
+Shapeless Portals меняет **форму и создание** портала, но в версии 1.0 у него нет собственного механизма назначения выходов. Для переходов используется обычная механика Minecraft. Порталы не связываются по названию и не выбирают точный адрес командой.
+
+В стандартных измерениях координаты X и Z соотносятся примерно как 8:1:
+
+![Схема преобразования координат: 800 и минус 400 в обычном мире соответствуют 100 и минус 50 в Незере](/wiki/assets/uploads/f24fe6b0614b58f03cb0134d8ae7bcf93800b1b09404a493b45a74981edcdbea.png)
+
+- Из обычного мира в Незер раздели X и Z на 8.
+- Из Незера в обычный мир умножь X и Z на 8.
+- Y не делится на 8: выбирай безопасную высоту для выходной рамы.
+
+Например, из точки X = 800, Z = −400 расчётная точка в Незере будет X = 100, Z = −50. Построй и активируй второй портал рядом с расчётным местом, затем проверь переход в обе стороны. Minecraft ищет подходящий существующий портал и при необходимости может создать новый, поэтому расчёт не гарантирует точного выхода. Если рядом есть другие порталы, возможен переход к ним.
+
+Для расчёта координат также можно воспользоваться [CalcMod](/wiki/content/calcmod).
 
 ---
 
-## Как создать портал
-
-1. Выбери место для портала на своей территории.
-2. Собери замкнутую раму из разрешённых сервером блоков.
-3. Оставь свободное пространство внутри рамы.
-4. Попробуй активировать портал огнивом.
-
-## Что необходимо учитывать
-
-| Условие | Почему важно |
-| --- | --- |
-| Материал рамы | Список допустимых блоков задаётся сервером |
-| Размер | Слишком маленькая или большая рама может не активироваться |
-| Форма | Должен получиться замкнутый контур в подходящей плоскости |
-| Территория | Портал не должен мешать чужим постройкам |
-
-### Связь миров
-
-Обычное соотношение координат X и Z между обычным миром и Незером — 8:1. Для расчёта воспользуйся [CalcMod](/wiki/content/calcmod). Это ориентир, а не гарантия точного появления: Minecraft ищет подходящий портал.
-
-> Допустимые материалы и лимиты будут уточнены после проверки настроек Carrot MC.
-
-[Shapeless Portals](https://modrinth.com/plugin/shapeless-portals)
+**Источники:** [Shapeless Portals 1.0](https://modrinth.com/plugin/shapeless-portals/version/1.0) · [исходный код STOKMEN / STIKPlugins](https://github.com/STIKPlugins/ShapelessPortals/tree/31f7fa8894bcfd5ca98ae48e1834c7433671e293). Схемы созданы для Carrot Wiki на основе алгоритма проверки рам; фактические параметры сервера и запуск в игре не проверены.
 
 {/* carrot:en */}
-Custom portals allow you to build Nether portals with unusual shapes that fit your architecture. Carrot MC uses Shapeless Portals for this purpose.
+Carrot MC uses **Shapeless Portals 1.0**, a plugin that allows Nether portals to have custom outlines. Instead of a standard rectangle, you can build an arch, cross, diamond, or another enclosed pixel-art shape. A portal still connects the Overworld and the Nether rather than teleporting you to any chosen location.
+
+## Frame materials
+
+Version 1.0 allows two frame materials by default:
+
+| Item or block | Purpose |
+| --- | --- |
+| Obsidian | Standard frame material |
+| Crying obsidian | Alternative frame material; can be mixed with regular obsidian |
+| Flint and steel | Used to ignite the opening |
+
+> These are the plugin's default settings. Carrot MC administrators may change permitted blocks, dimensions and permissions. The live server configuration has not been independently verified.
+
+## Choosing a shape
+
+Your frame must lie **in one vertical plane**, either along the X axis (east–west) or the Z axis (north–south). Horizontal portals on the floor, tilted frames and three-dimensional frames are not supported.
+
+Leave one connected region of air inside. Every top, bottom and side neighbor of an interior block must be either air inside the opening or an accepted frame block. Diagonal corners are not required because the algorithm checks the four cardinal sides.
+
+![Diagram of three enclosed frames: a rectangle, an arch and a cross](/wiki/assets/uploads/de7a3089f5ac72d5f42ba88de443a694a1a25a12350763310b713771f10469e7.png)
+
+*Diagram 1. Example shapes: 1 — rectangle, 2 — arch, 3 — cross. Dark grey blocks represent obsidian, cracked purple blocks represent crying obsidian, dark purple cells represent air in the opening, and the orange marker indicates ignition.*
+
+The default limits in version 1.0 are:
+
+- maximum opening width of 21 blocks;
+- maximum opening height of 21 blocks;
+- at least one interior block in the connected region.
+
+The minimum is not a recommended passage size: make your portal tall and wide enough to enter comfortably. These limits refer to the opening, not the outside dimensions of the frame.
+
+## Activating a portal
+
+1. Choose a location on your own territory in the Overworld or the Nether. This plugin does not create portals in the End.
+2. Build a frame in one vertical plane using accepted materials. Leave the inside clear.
+3. Find a bottom frame block with air directly above it inside the opening. There must be frame blocks on both horizontal sides of the chosen ignition point along the portal's plane.
+4. Use flint and steel on the top of that bottom block **inside** the outline. The plugin checks the interior and its boundary. If the shape is valid, the opening fills with Nether portal blocks.
+5. Enter the active area and wait for the normal dimension transition. No client mod or special creation command is needed.
+
+## Why a portal may not ignite
+
+![Diagram of invalid frames: an opening in the border, an unsupported material, and an obstruction in the interior](/wiki/assets/uploads/6700585550c0bb6782bb71e7b35264da17f3b56465112381f1ed09d4a12fc978.png)
+
+*Diagram 2. Common mistakes: 1 — a gap in the border, 2 — an unsupported frame material, 3 — an obstruction in the opening.*
+
+| Problem | What to do |
+| --- | --- |
+| Fire appears without a portal | Make sure it is inside the frame directly above an accepted bottom block |
+| The frame has a gap | Close all openings along horizontal and vertical edges |
+| Water, plants or other blocks fill the opening | Clear them; the validator expects ordinary air and fire |
+| The opening exceeds the limits | Reduce its width or height according to the server settings |
+| The frame is tilted or three-dimensional | Rebuild it in one vertical X–Y or Z–Y plane |
+| Permission is missing or the area is protected | Contact staff; another plugin or land protection can prevent creation |
+
+If a small, regular obsidian frame works but your custom outline does not, compare the interior and ignition point with the diagrams. Do not break someone else's portals while testing.
+
+## Linking portals
+
+Shapeless Portals changes portal **shape and creation**, but version 1.0 does not implement its own destination assignment. Travel follows Minecraft's usual portal mechanics. There is no naming system or command that sets a portal's exact destination.
+
+In the standard dimensions, the X and Z coordinate ratio is approximately 8:1:
+
+![Coordinate conversion diagram: 800 and minus 400 in the Overworld correspond to 100 and minus 50 in the Nether](/wiki/assets/uploads/f24fe6b0614b58f03cb0134d8ae7bcf93800b1b09404a493b45a74981edcdbea.png)
+
+- Overworld to Nether: divide X and Z by 8.
+- Nether to Overworld: multiply X and Z by 8.
+- Do not divide Y by 8; choose a safe height for your destination frame.
+
+For example, the estimated Nether destination for X = 800, Z = −400 in the Overworld is X = 100, Z = −50. Build and activate a second portal near the calculated location, then test travel in both directions. Minecraft searches for a suitable existing portal and may generate another if necessary, so the calculation is not a guaranteed exact exit. Nearby portals may affect the destination.
+
+You can also use [CalcMod](/wiki/content/calcmod) to calculate the coordinates.
 
 ---
 
-## How to create a portal
+**Sources:** [Shapeless Portals 1.0](https://modrinth.com/plugin/shapeless-portals/version/1.0) · [STOKMEN / STIKPlugins source code](https://github.com/STIKPlugins/ShapelessPortals/tree/31f7fa8894bcfd5ca98ae48e1834c7433671e293). The diagrams were created for Carrot Wiki from the frame validation algorithm. The live server configuration and in-game behavior have not been independently tested.
 
-1. Choose a suitable location on your own territory.
-2. Build a closed frame using blocks permitted by the server.
-3. Leave the inside of the frame clear.
-4. Try lighting the portal with flint and steel.
-
-## Things to check
-
-| Condition | Why it matters |
-| --- | --- |
-| Frame material | The server decides which blocks are allowed |
-| Size | A frame outside the configured limits may fail |
-| Shape | Use a closed outline in a suitable plane |
-| Territory | Do not interfere with other players' builds |
-
-### Linking dimensions
-
-The usual X/Z coordinate ratio between the Overworld and Nether is 8:1. Use [CalcMod](/wiki/content/calcmod) to calculate coordinates. This is a guideline, not a guarantee of the exact destination: Minecraft searches for a suitable portal.
-
-> Permitted materials and size limits will be confirmed from the Carrot MC settings.
-
-[Shapeless Portals](https://modrinth.com/plugin/shapeless-portals)

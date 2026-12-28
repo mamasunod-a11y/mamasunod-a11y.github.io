@@ -1,20 +1,34 @@
 {
   "standalone": [
-    { "slug": "information", "titleRu": "Информация", "titleEn": "Information" },
-    { "slug": "rules", "titleRu": "Правила", "titleEn": "Rules" }
+    {
+      "slug": "information",
+      "titleRu": "Информация",
+      "titleEn": "Information"
+    },
+    {
+      "slug": "rules",
+      "titleRu": "Правила",
+      "titleEn": "Rules"
+    }
   ],
   "categories": [
     {
       "titleRu": "Основное",
       "titleEn": "Essentials",
       "folder": "",
-      "items": ["introduction", "start"]
+      "items": [
+        "introduction",
+        "start"
+      ]
     },
     {
       "titleRu": "Игровые механики",
       "titleEn": "Game content",
       "folder": "content",
-      "items": []
+      "items": [
+        "mods/emotecraft",
+        "articles/useful-commands"
+      ]
     },
     {
       "titleRu": "Безопасность аккаунта",
@@ -34,5 +48,10 @@
       "folder": "docs",
       "items": []
     }
+  ],
+  "hidden": [
+    "mods/carrot-voice",
+    "mods/voicechat",
+    "mods/voxy"
   ]
 }

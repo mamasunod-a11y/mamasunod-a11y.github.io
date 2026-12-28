@@ -60,7 +60,7 @@ test('static build outputs canonical paths, RU EN content, 404 and search index'
  const article=await readFile(path.join(out,'wiki','rules','index.html'),'utf8');
  assert.match(article,/data-title-ru="[^"]+"/); assert.match(article,/data-title-en="[^"]+"/); assert.match(article,/lang="ru"/); assert.match(article,/lang="en"/); assert.match(article,/https:\/\/mc-carrot.party\/wiki\/rules/);
  assert.match(await readFile(path.join(out,'wiki','index.html'),'utf8'),/data-wiki-search/);
- assert.ok(JSON.parse(await readFile(path.join(out,'wiki','search-index.json'),'utf8')).some(x=>x.slug==='mods/voicechat'));
+ assert.ok(JSON.parse(await readFile(path.join(out,'wiki','search-index.json'),'utf8')).some(x=>x.slug==='content/voice-chat'));
  assert.match(await readFile(path.join(out,'404.html'),'utf8'),/404/);
  assert.ok((await readFile(path.join(out,'wiki','mods','emotecraft','index.html'),'utf8')).length>100);
 });
@@ -181,9 +181,17 @@ test('rules have their own bilingual overview and generated section links withou
 });
 test('configured Wiki categories match the article breadcrumbs and sidebar',async(t)=>{
  const out=path.join(await temp(t),'out');await buildWiki({outDir:out});
- for(const [slug,ru,en] of [['content/crafts','Игровые механики','Game content'],['security/account-safety','Безопасность аккаунта','Account security'],['articles/useful-commands','Статьи','Articles'],['docs/contacts','Документы','Documents']]){
+ for(const [slug,ru,en] of [['content/crafts','Игровые механики','Game content'],['security/account-safety','Безопасность аккаунта','Account security'],['articles/useful-commands','Игровые механики','Game content'],['docs/contacts','Документы','Documents']]){
   const page=await readFile(path.join(out,'wiki',slug,'index.html'),'utf8');
   const breadcrumb=page.match(/<nav class="wiki-breadcrumb".*?<\/nav>/s)?.[0]??'';
   assert.ok(breadcrumb.includes(ru)&&breadcrumb.includes(en),slug+' has incorrect breadcrumb');
  }
+});
+
+
+test('legacy mods category is consolidated without breaking old routes',async(t)=>{
+ const out=path.join(await temp(t),'out');await buildWiki({outDir:out});
+ const page=await readFile(path.join(out,'wiki','index.html'),'utf8');const nav=page.match(/<nav aria-label="Wiki">([\s\S]*?)<\/nav>/)?.[1]??'';
+ assert.match(nav,/Игровые механики/);assert.match(nav,/href="\/wiki\/content\/carrot-chat"/);assert.match(nav,/href="\/wiki\/mods\/emotecraft"/);assert.doesNotMatch(nav,/href="\/wiki\/mods\/(carrot-voice|voicechat|voxy)"|>Mods<\/span>/);
+ const search=JSON.parse(await readFile(path.join(out,'wiki','search-index.json'),'utf8'));assert.ok(search.some(p=>p.slug==='content/voice-chat'));assert.ok(!search.some(p=>p.slug==='mods/voicechat'||p.slug==='mods/voxy'));assert.match(await readFile(path.join(out,'wiki','mods','voicechat','index.html'),'utf8'),/VoiceChat/);
 });
