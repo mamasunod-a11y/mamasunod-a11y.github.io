@@ -13,26 +13,26 @@
     {
       "titleRu": "безопасность акаунта",
       "titleEn": "account security",
-      "folder": "security"
-      "items": [""]
+      "folder": "security",
+      "items": []
     },
     {
       "titleRu": "Игровые механики",
       "titleEn": "Game content",
-      "folder": "content"
-      "items": [""]
+      "folder": "content",
+      "items": []
     },
     {
       "titleRu": "статьи",
       "titleEn": "articles",
-      "folder": "articles"
-      "items": [""]
+      "folder": "articles",
+      "items": []
     },
     {
       "titleRu": "Документы",
       "titleEn": "Documents",
-      "folder": "docs"
-      "items": [""]
+      "folder": "docs",
+      "items": []
     }
   ]
 }
