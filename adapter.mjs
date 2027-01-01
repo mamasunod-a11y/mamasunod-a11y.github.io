@@ -18,6 +18,7 @@ function digest(x){return createHash('sha256').update(normalize(x),'utf8').diges
 function title(x){if(typeof x!=='string'||!x.trim()||x.length>160||/[\r\n\x00-\x1f]/.test(x)||x.includes('*/'))throw fail(400,'Invalid page title');return x.trim()}
 function markdown(x){if(typeof x!=='string'||x.length>150000||x.includes('\0')||x.includes(RU)||x.includes(EN))throw fail(400,'Invalid or too long wiki Markdown');return normalize(x).trim()}
 export function encodePage(input,{updatedAt=new Date().toISOString()}={}){
+ if(!markdown(input.markdownRu)||!markdown(input.markdownEn))throw fail(400,'Both language versions require content');
  const meta={titleRu:title(input.titleRu),titleEn:title(input.titleEn),updatedAt};
  return META+JSON.stringify(meta)+' */}\n\n'+RU+'\n'+markdown(input.markdownRu)+'\n\n'+EN+'\n'+markdown(input.markdownEn)+'\n';
 }
@@ -107,7 +108,7 @@ function normalizeGithub(config){
  if(!/^[a-zA-Z0-9_./-]{1,140}$/.test(branch)||branch.split('/').some(x=>!x||x==='.'||x==='..')||!prefix.split('/').every(x=>/^[a-zA-Z0-9_-]+$/.test(x)))throw fail(503,'Invalid Wiki GitHub configuration');
  return {repo:config.repo,token:config.token,branch,prefix};
 }
-async function commitGithub(config,slug,oldRaw,newRaw,fetchImpl){
+async function commitGithub(config,slug,oldRaw,newRaw,fetchImpl,authorize){
  const api='https://api.github.com/repos/'+config.repo+'/contents/'+[...config.prefix.split('/'),...slug.split('/').slice(0,-1),slug.split('/').at(-1)+'.mdx'].map(encodeURIComponent).join('/');
  const headers={Accept:'application/vnd.github+json',Authorization:'Bearer '+config.token,'X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'};
  let response;
@@ -122,6 +123,7 @@ async function commitGithub(config,slug,oldRaw,newRaw,fetchImpl){
  }else if(response.status===404&&oldRaw!==null)throw fail(409,'Wiki GitHub page was removed; sync before saving'); else if(response.status!==404)throw fail(502,'Wiki GitHub read failed');
  const body={message:'Update wiki page '+slug,content:Buffer.from(newRaw,'utf8').toString('base64'),branch:config.branch};
  if(sha)body.sha=sha;
+ await authorize?.();
  try{response=await fetchImpl(api,{headers,method:'PUT',body:JSON.stringify(body),redirect:'error',signal:AbortSignal.timeout(12000)})}catch{throw fail(502,'Wiki GitHub commit failed')}
  if(response.status===409||response.status===422)throw fail(409,'Wiki GitHub could not commit this revision; sync before saving');
  if(!response.ok)throw fail(502,'Wiki GitHub commit failed');
@@ -141,13 +143,14 @@ export function createWikiStore({dataDir=seedDir,github,fetchImpl=globalThis.fet
  }
  async function getPage(slug){validateSlug(slug);await ensure();const v=await raw(slug);return v.text===null?null:decodePage(slug,v.text)}
  async function listPages(){await ensure();return Promise.all((await scan(base)).map(async slug=>{const p=await getPage(slug);const {markdownRu,markdownEn,...item}=p;return item}))}
- function savePage(slug,input,{actorId}={}){
+ function savePage(slug,input,{actorId,authorize}={}){
   const op=queue.then(async()=>{
    validateSlug(slug);if(!input||typeof input!=='object')throw fail(400,'Invalid Wiki page');await ensure();
    const old=await raw(slug),current=old.text===null?null:decodePage(slug,old.text);
    if((current&&input.revision!==current.revision)||(!current&&input.revision!==undefined&&input.revision!==null))throw fail(409,'Wiki page changed, reload before editing');
    const encoded=encodePage(input);
-   if(gh)await commitGithub(gh,slug,old.text,encoded,fetchImpl);
+   if(gh)await commitGithub(gh,slug,old.text,encoded,fetchImpl,authorize);
+   else await authorize?.();
    if(current){const historyFile=path.join(history,...slug.split('/'),current.revision+'.mdx');await fs.mkdir(path.dirname(historyFile),{recursive:true});try{await fs.writeFile(historyFile,old.text,{encoding:'utf8',flag:'wx'})}catch(e){if(e.code!=='EEXIST')throw e}}
    await atomic(old.file,encoded);return decodePage(slug,encoded);
   });
@@ -166,17 +169,18 @@ export function createWikiStore({dataDir=seedDir,github,fetchImpl=globalThis.fet
  async function checkMediaDir(create=false){await ensure();if(create)await fs.mkdir(mediaDir,{recursive:true});try{const info=await fs.lstat(mediaDir);if(info.isSymbolicLink()||!info.isDirectory())throw fail(400,'Invalid wiki media directory');return true}catch(e){if(e.code==='ENOENT')return false;throw e}}
  async function getMedia(name){if(typeof name!=='string'||!mediaName.test(name))throw fail(404,'Image not found');if(!await checkMediaDir())throw fail(404,'Image not found');const file=path.join(mediaDir,name);let bytes;try{const info=await fs.lstat(file);if(!info.isFile()||info.isSymbolicLink()||info.size>5*1024*1024)throw fail(404,'Image not found');bytes=await fs.readFile(file)}catch(e){if(e.code==='ENOENT')throw fail(404,'Image not found');throw e}const [ext,type]=mediaType(bytes);if(name!==createHash('sha256').update(bytes).digest('hex')+'.'+ext)throw fail(404,'Image not found');return {name,type,bytes};}
  async function listMedia(){if(!await checkMediaDir())return [];const files=await fs.readdir(mediaDir,{withFileTypes:true});return files.filter(x=>x.isFile()&&mediaName.test(x.name)).map(x=>x.name)}
- async function publishMedia(name,bytes){
-  if(!gh)return;
+ async function publishMedia(name,bytes,authorize){
+  if(!gh)return authorize?.();
   const url='https://api.github.com/repos/'+gh.repo+'/contents/'+[...gh.prefix.split('/'),'_media',name].map(encodeURIComponent).join('/');
   const headers={Accept:'application/vnd.github+json',Authorization:'Bearer '+gh.token,'X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'};
   let response;try{response=await fetchImpl(url+'?ref='+encodeURIComponent(gh.branch),{headers,redirect:'error',signal:AbortSignal.timeout(10000)})}catch{throw fail(502,'Wiki GitHub media unavailable')};
-  if(response.ok){const info=await response.json();const sha=createHash('sha1').update(Buffer.from('blob '+bytes.length+'\0')).update(bytes).digest('hex');if(info.sha!==sha)throw fail(409,'Wiki GitHub media differs');return;}
+  if(response.ok){const info=await response.json();const sha=createHash('sha1').update(Buffer.from('blob '+bytes.length+'\0')).update(bytes).digest('hex');if(info.sha!==sha)throw fail(409,'Wiki GitHub media differs');return authorize?.();}
   if(response.status!==404)throw fail(502,'Wiki GitHub media read failed');
+  await authorize?.();
   try{response=await fetchImpl(url,{headers,method:'PUT',body:JSON.stringify({message:'Add wiki image '+name,content:bytes.toString('base64'),branch:gh.branch}),redirect:'error',signal:AbortSignal.timeout(20000)})}catch{throw fail(502,'Wiki GitHub media upload failed')}
   if(!response.ok)throw fail(502,'Wiki GitHub media upload failed');
  }
- function saveMedia(file){const op=queue.then(async()=>{
+ function saveMedia(file,{authorize}={}){const op=queue.then(async()=>{
   if(!Buffer.isBuffer(file?.bytes)||!file.bytes.length||file.bytes.length>5*1024*1024)throw fail(413,'Image must be between 1 byte and 5 MB');
   const [ext,type]=mediaType(file.bytes);if(file.type!==type)throw fail(415,'Unexpected image type');
   const name=createHash('sha256').update(file.bytes).digest('hex')+'.'+ext;await checkMediaDir(true);const target=path.join(mediaDir,name);
@@ -185,7 +189,7 @@ export function createWikiStore({dataDir=seedDir,github,fetchImpl=globalThis.fet
    let total=0;for(const entry of await listMedia()){const item=await fs.lstat(path.join(mediaDir,entry));if(item.isFile()&&!item.isSymbolicLink())total+=item.size;}
    if(total+file.bytes.length>250*1024*1024)throw fail(413,'Wiki image quota reached');
   }
-  await publishMedia(name,file.bytes);
+  await publishMedia(name,file.bytes,authorize);
   if(!existing)await fs.writeFile(target,file.bytes,{flag:'wx',mode:0o644});
   return {name,type,url:'/wiki/assets/uploads/'+name};
  });queue=op.catch(()=>{});return op}

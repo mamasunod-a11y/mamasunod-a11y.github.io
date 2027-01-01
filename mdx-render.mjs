@@ -8,8 +8,11 @@ const allowed={Callout:new Set(['title']),Button:new Set(['href','text']),Image:
 function restrictMdx(){
  return tree=>{
   function visit(node){
+   if(['link','image','definition'].includes(node.type)&&!node.url?.trim())throw Error('Empty Wiki destination');
    if(['mdxjsEsm','mdxFlowExpression','mdxTextExpression','html'].includes(node.type))throw Error('Executable content is not permitted in Wiki MDX');
    if(['mdxJsxFlowElement','mdxJsxTextElement'].includes(node.type)){
+    const required={Button:'href',Image:'src'}[node.name];
+    if(required&&!node.attributes.some(a=>a.name===required&&typeof a.value==='string'&&a.value.trim()))throw Error('Empty Wiki destination');
     if(!Object.hasOwn(allowed,node.name))throw Error('Unsupported Wiki MDX component: '+node.name);
     for(const attr of node.attributes||[])if(attr.type!=='mdxJsxAttribute'||!allowed[node.name].has(attr.name)||typeof attr.value!=='string')throw Error('Only literal component attributes are permitted');
    }

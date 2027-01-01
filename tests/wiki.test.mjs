@@ -85,6 +85,8 @@ test('wiki media is content addressed, raster only, and portable to static build
  assert.equal((await store.saveMedia({bytes:png,type:'image/png'})).name,result.name);
  await assert.rejects(store.saveMedia({bytes:Buffer.from('<svg>'),type:'image/svg+xml'}),{status:415});
  await assert.rejects(store.getMedia('../x.png'),{status:404});
+ const body='![sample]('+result.url+')';
+ await store.savePage('photo',{titleRu:'A',titleEn:'B',markdownRu:body,markdownEn:body});
  const out=path.join(root,'dist');await buildWiki({outDir:out,dataDir:dir});
  assert.deepEqual(await readFile(path.join(out,'wiki/assets/uploads',result.name)),png);
 });
@@ -194,4 +196,62 @@ test('legacy mods category is consolidated without breaking old routes',async(t)
  const page=await readFile(path.join(out,'wiki','index.html'),'utf8');const nav=page.match(/<nav aria-label="Wiki">([\s\S]*?)<\/nav>/)?.[1]??'';
  assert.match(nav,/Игровые механики/);assert.match(nav,/href="\/wiki\/content\/carrot-chat"/);assert.match(nav,/href="\/wiki\/mods\/emotecraft"/);assert.doesNotMatch(nav,/href="\/wiki\/mods\/(carrot-voice|voicechat|voxy)"|>Mods<\/span>/);
  const search=JSON.parse(await readFile(path.join(out,'wiki','search-index.json'),'utf8'));assert.ok(search.some(p=>p.slug==='content/voice-chat'));assert.ok(!search.some(p=>p.slug==='mods/voicechat'||p.slug==='mods/voxy'));assert.match(await readFile(path.join(out,'wiki','mods','voicechat','index.html'),'utf8'),/VoiceChat/);
+});
+
+test('empty language cannot replace a page or reach the publishing adapter',async t=>{
+ const root=await temp(t),store=createWikiStore({dataDir:path.join(root,'content'),github:null});
+ const old=await store.getPage('start');
+ for(const field of ['markdownRu','markdownEn']){
+  await assert.rejects(store.savePage('start',{...old,[field]:'  \n '}),{status:400});
+  assert.equal((await store.getPage('start')).revision,old.revision);
+ }
+});
+test('onboarding has actionable destinations and MDX rejects empty links outside code',async()=>{
+ const {renderMdx}=await import('../mdx-render.mjs');
+ const page=await createWikiStore({github:null}).getPage('start');
+ for(const md of [page.markdownRu,page.markdownEn]){
+  assert.doesNotMatch(md,/\]\(\s*\)/);
+  assert.match(await renderMdx(md),/href="\/apply"/);
+ }
+ for(const md of ['[dead]()','![dead]()','<Button href="" text="Open" />'])await assert.rejects(renderMdx(md),/destination/);
+ assert.match(await renderMdx('`[code]()`'),/code/);
+});
+test('current introduction and information link to existing destinations',async()=>{
+ const store=createWikiStore({github:null});
+ for(const slug of ['introduction','information']){
+  const page=await store.getPage(slug);
+  for(const body of [page.markdownRu,page.markdownEn]){
+   assert.match(body,/\]\(\/map\)/);
+   assert.doesNotMatch(body,/\/wiki\/mods\/(voxy|voicechat|carrot-voice)/);
+   for(const [,href] of body.matchAll(/\]\(\/wiki\/([a-z0-9/-]+)\)/g))assert.ok(await store.getPage(href.replace(/\/$/,'')),href);
+  }
+ }
+});
+test('queued Wiki changes recheck authorization after async reads, before any publication',async t=>{
+ const root=await temp(t);
+ for(const media of [false,true]){
+  let allowed=true;
+  const requests=[];
+  const store=createWikiStore({dataDir:path.join(root,'content'),github:{repo:'owner/wiki',token:'test-only'},
+   fetchImpl:async(url,options)=>{
+    requests.push(options.method||'GET');
+    allowed=false;
+    return new Response('{}',{status:options.method==='PUT'?200:404});
+   }});
+  const authorize=async()=>{if(!allowed)throw Object.assign(Error('Session revoked'),{status:403})};
+  const op=media?store.saveMedia({type:'image/png',bytes:Buffer.from('89504e470d0a1a0a','hex')},{authorize}):
+   store.savePage('new-article',{titleRu:'Тест',titleEn:'Test',markdownRu:'Текст',markdownEn:'Text'},{authorize});
+  await assert.rejects(op,{status:403});
+  assert.deepEqual(requests,['GET']);
+  assert.equal(await store.getPage('new-article'),null);
+  assert.deepEqual(await store.listMedia(),[]);
+ }
+});
+
+test('static output excludes unreferenced media',async t=>{
+ const root=await temp(t),dataDir=path.join(root,'content'),outDir=path.join(root,'out');
+ const store=createWikiStore({dataDir,github:null});
+ const image=await store.saveMedia({type:'image/png',bytes:Buffer.from('89504e470d0a1a0a','hex')});
+ await buildWiki({dataDir,outDir});
+ await assert.rejects(readFile(path.join(outDir,'wiki/assets/uploads',image.name)),{code:'ENOENT'});
 });
